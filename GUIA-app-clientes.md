@@ -92,3 +92,36 @@ Datos de la página de precios de Supabase (diciembre 2026). Pueden cambiar:
 - Los videos siguen en tu YouTube y GitHub Pages es gratis.
 
 Si un día pasás los límites, el plan Pro de Supabase cuesta USD 25 por mes.
+
+---
+
+# Actualización 2: formulario, calculadora y generador de dietas
+
+## Qué cambia
+
+- **El cliente se activa solo.** Se registra y le aparece un formulario de 6 pasos: datos (sexo, edad, altura, peso, cintura), actividad, días de gym y experiencia, objetivo, tipo de dieta, alergias, cuántas comidas hace, cuánto tiempo tiene para cocinar, qué le gusta y qué no.
+- **Calculadora.** Con esos datos calcula sus calorías y macros (fórmula Mifflin-St Jeor, ajustada por actividad, días de entreno y objetivo). Tiene un mínimo seguro de calorías (1.200 mujeres, 1.500 hombres). Con sobrepeso, la proteína se calcula sobre un peso ajustado.
+- **Generador de dieta.** Arma cada comida con 3 opciones del recetario, respetando su dieta, alergias y lo que no le gusta, y ajusta los gramos para que le den sus macros. Cada opción tiene foto (si la subiste), ingredientes con cantidades y el paso a paso.
+- **Rutina automática.** Según los días de gym: 2 o 3 días full body, 4 días torso/pierna, 5 días torso/pierna + empuje/tirón, 6 días empuje/tirón/pierna. Las series y la intensidad cambian según la experiencia.
+- **Su peso inicial** queda como primer check-in, así el gráfico arranca desde el día uno.
+- **En el panel:**
+  - **Clientes:** ves su objetivo y si le falta el formulario. En la ficha ves todo lo que contestó y sus números, y tenés dos botones: "Rearmar la dieta y la rutina con estos datos" y "Pedirle que complete el formulario de nuevo".
+  - **Dieta:** cada comida muestra sus opciones. Podés cambiar ingredientes y gramos (los macros se recalculan solos), editar el paso a paso y sumar opciones del recetario.
+  - **Recetas:** 56 recetas para editar, desactivar o sumar nuevas. Subí tus fotos acá.
+  - **Base de alimentos:** 190 alimentos con macros cada 100 g, pensada para lo que hay en Coles y Woolworths. Abajo podés buscar productos de marca en Open Food Facts (por nombre o código de barras) y sumarlos.
+  - **Plantillas:** 8 planes listos (dieta + rutina) de pérdida de grasa, recomposición y volumen, para hombre y mujer.
+  - **Videos de ejercicios:** ya están cargados los 31 ejercicios de las rutinas. Solo pegale a cada uno el link de tu video.
+
+## Cómo instalarla (5 minutos)
+
+1. Abrí el archivo [`supabase/02-generador.sql`](supabase/02-generador.sql), copiá **todo** (es largo, está bien).
+2. En Supabase > **SQL Editor** > **+** > **Create a new snippet**, pegalo y tocá **Run**. Tiene que decir "Success".
+3. Listo. Recargá el panel.
+
+> Los clientes que ya tenían un plan armado no ven el formulario. Si querés que lo hagan, entrá a su ficha y tocá "Pedirle que complete el formulario de nuevo".
+
+## Importante
+
+- Los valores de los alimentos son aproximados (cada 100 g). Revisá las etiquetas de los productos que más usás.
+- El generador es un punto de partida: revisá cada plan nuevo desde el panel antes de dar el OK.
+- La calculadora no reemplaza una evaluación médica. Si un cliente tiene alguna condición de salud (diabetes, embarazo, trastorno alimentario, etc.), armale el plan vos o derivalo.

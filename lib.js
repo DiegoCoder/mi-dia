@@ -60,10 +60,15 @@ export const WEEK = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"];
 export const MN = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 export const fmtDate = s => { const d = new Date(s); return d.getDate() + " " + MN[d.getMonth()].slice(0, 3) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
 
+// Comidas: si la comida tiene opciones (recetas), se usan los alimentos de la opción elegida ese día
+export function mealItems(m, idx, st) {
+  if (m.options && m.options.length) { const o = m.options[Math.min((st?.opt || {})[idx] || 0, m.options.length - 1)]; return o ? o.items || [] : []; }
+  return m.items || [];
+}
 // Cuenta cuántas cosas tiene un día según el plan (para el % de cumplimiento)
-export function dayItems(plan, dow, routineDay) {
+export function dayItems(plan, dow, routineDay, st) {
   const ids = [];
-  (plan.meals || []).forEach(m => (m.items || []).forEach(it => ids.push("f." + it.id)));
+  (plan.meals || []).forEach((m, i) => mealItems(m, i, st).forEach(it => ids.push("f." + it.id)));
   const r = (plan.days || {})[routineDay ?? dow];
   if (r && r.n) (r.ex || []).forEach(e => ids.push("e." + e.id));
   return ids;

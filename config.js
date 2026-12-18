@@ -5,5 +5,5 @@ window.APP_CONFIG = {
   SUPABASE_URL: "https://qwxpxyqwscufgkisueji.supabase.co",
   SUPABASE_KEY: "sb_publishable_58lf9HQwZSm87o0MQrJ33A_84oMDM0a",
   COACH_NAME: "Diego",
-  WHATSAPP: "" // tu número con código de país, sin + ni espacios, ej: 5491122334455
+  WHATSAPP: "61467164537" // tu número con código de país, sin + ni espacios, ej: 5491122334455
 };

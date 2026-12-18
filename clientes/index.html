@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi plan">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="../icon.png?v=2">
+<link rel="icon" href="../icon.png?v=2">
+<link rel="manifest" href="manifest.json">
+<title>Mi plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#0f0f0f);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e4df,#2a2a2a);--acc:#E8590C;--acc2:light-dark(#fff1e8,#2a1608);--ok:light-dark(#1f7a4a,#5cd394);--err:light-dark(#b42318,#ff8a80)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body.noapp{padding-bottom:0}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.muted{color:var(--mut)}
+header{background:#111;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
+header .wrap{padding:0}
+.hello{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#aaa;margin-bottom:10px}
+.hello button{background:none;border:0;color:#aaa;font:13px Inter;cursor:pointer;text-decoration:underline;padding:8px 0}
+.msg{background:#1d1d1d;border-left:3px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:14px;color:#ddd;margin-bottom:14px;white-space:pre-line}
+.msg b{color:#fff}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.daynav>button{background:#222;color:#fff;border:0;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.daynav .lbl{flex:1;text-align:center}
+.daynav .lbl small{display:block;color:#aaa;font-size:13px}
+.today{background:none;border:1px solid #444;color:#fff;border-radius:999px;padding:4px 12px;font:13px Inter;margin-top:4px;cursor:pointer}
+h1{font-size:32px;font-weight:700}
+.big{font-family:Outfit;font-size:46px;font-weight:700;line-height:1}
+.big span{font-size:18px;color:#aaa}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.m{background:#1d1d1d;border-radius:12px;padding:8px 10px}
+.m b{display:block;font-family:Outfit;font-size:19px}
+.m small{color:#aaa;font-size:12px}
+.m i{display:block;height:4px;background:#333;border-radius:4px;margin-top:6px;overflow:hidden}
+.m i u{display:block;height:100%;background:var(--acc);text-decoration:none}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.week button{border:0;background:#1d1d1d;color:#ddd;border-radius:10px;padding:6px 0;font:12px Inter;cursor:pointer;min-height:44px}
+.week button b{display:block;font:600 15px Outfit}
+.week button.sel{outline:2px solid var(--acc)}
+.week button.full{background:var(--acc);color:#fff}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+.tabs button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Outfit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 8px;gap:8px}
+.ch h2{font-size:21px}
+.cnt{color:var(--mut);font-size:14px;white-space:nowrap}
+.cnt.done{color:var(--ok);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}
+.opts .t{width:100%;font-size:13px;color:var(--mut)}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;font:14px Inter;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+ul.items{list-style:none;margin:0;padding:0}
+li.it{position:relative;border-top:1px solid var(--line);overflow:hidden;touch-action:pan-y}
+li.it .bgd{position:absolute;inset:0;background:var(--ok);color:#fff;display:flex;align-items:center;padding-left:18px;font-weight:600}
+li.it .row{position:relative;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:58px;background:var(--card);cursor:pointer;user-select:none;transition:transform .2s}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center}
+.txt{flex:1}
+.txt small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.q{color:var(--mut);font-size:14px;white-space:nowrap}
+li.it.on .box{background:var(--ok);border-color:var(--ok)}
+li.it.on .box::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+li.it.on .txt>span,li.it.on .q{text-decoration:line-through;color:var(--mut)}
+.thumb{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--line);border:0;padding:0;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.play{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:16px;cursor:pointer}
+.swaps{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px 54px;margin-top:-4px}
+.swaps .chip{min-height:32px;font-size:13px}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin:4px 0 14px}
+.pad{padding:4px 16px 16px}
+.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,textarea,select{font:16px Inter;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%}
+.steps input{height:48px;font:600 20px Outfit;width:140px}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+.bar u{display:block;height:100%;background:var(--acc);text-decoration:none;transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;border:0;background:var(--acc);color:#fff;font:600 17px Outfit;cursor:pointer;width:100%;padding:0 16px;text-decoration:none}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.6}
+label.f{display:block;margin:0 0 12px;font-size:14px;color:var(--mut)}
+label.f>span{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scale{display:flex;gap:6px}
+.scale button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Outfit;cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mut);cursor:pointer;overflow:hidden;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.ci{border-top:1px solid var(--line);padding:12px 16px}
+.ci .reply{background:var(--acc2);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;white-space:pre-line}
+.chart{width:100%;height:auto;color:var(--ink)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 14px}
+.stat div{background:var(--bg);border-radius:12px;padding:10px}
+.stat b{display:block;font:700 22px Outfit}
+.stat small{color:var(--mut);font-size:12px}
+.lesson{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 16px;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:var(--ink);font:inherit}
+.lesson img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+.lesson .n{font:600 13px Inter;color:var(--acc)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav.bottom button{flex:1;border:0;background:none;color:var(--mut);font:600 12px Inter;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px}
+nav.bottom button i{font-style:normal;font-size:20px;line-height:1}
+nav.bottom button[aria-selected=true]{color:var(--acc)}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#111;color:#fff}
+.auth .in{width:100%;max-width:380px}
+.auth h1{font-size:34px;margin-bottom:6px}
+.auth p{color:#aaa;margin:0 0 20px}
+.auth input{background:#1d1d1d;border-color:#333;color:#fff;margin-bottom:10px;height:50px}
+.auth .sw{background:none;border:0;color:#ddd;text-decoration:underline;font:14px Inter;margin-top:14px;cursor:pointer;padding:8px}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:6px 0}
+.auth .err{color:#ff8a80}
+.sync{font-size:13px;color:var(--mut);text-align:center;padding:10px 0 20px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;box-shadow:0 4px 20px #0005}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,720px);width:100%}
+dialog::backdrop{background:#000c}
+.vbox{background:#111;color:#fff;border-radius:16px;overflow:hidden}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px}
+.vhead button{background:#222;color:#fff;border:0;border-radius:10px;width:40px;height:40px;font-size:16px;cursor:pointer}
+.vframe{position:relative;aspect-ratio:9/16;max-height:78vh;margin:0 auto}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbody{padding:12px 16px 18px;color:#ddd;white-space:pre-line}
+.zoom img{width:100%;display:block}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body class="noapp">
+
+<div id="v-auth" class="auth" hidden>
+ <form class="in" id="authForm" novalidate>
+  <h1 id="aTitle">Entrá a tu plan</h1>
+  <p id="aSub">Tu dieta, tu rutina y tus check-ins, todo en un lugar.</p>
+  <div id="aSignup" hidden>
+   <input id="aName" autocomplete="name" placeholder="Nombre y apellido" aria-label="Nombre y apellido">
+   <input id="aPhone" type="tel" autocomplete="tel" placeholder="WhatsApp" aria-label="WhatsApp">
+  </div>
+  <input id="aEmail" type="email" autocomplete="email" placeholder="Tu mail" aria-label="Tu mail" required>
+  <input id="aPass" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 6)" aria-label="Contraseña" required minlength="6">
+  <div class="err" id="aErr" role="alert"></div>
+  <button class="btn" id="aBtn">Entrar</button>
+  <button type="button" class="sw" id="aSwitch">Es mi primera vez: crear cuenta</button>
+  <button type="button" class="sw" id="aForgot">Me olvidé la contraseña</button>
+ </form>
+</div>
+
+<div id="v-wait" class="auth" hidden>
+ <div class="in">
+  <h1>¡Ya casi!</h1>
+  <p id="waitTxt">Tu cuenta está creada. Ahora tu coach te arma el plan y lo activa. Te avisamos por WhatsApp.</p>
+  <button class="btn" id="waitRetry">Ya me avisaron, entrar</button>
+  <a class="btn sec" id="waitWa" style="margin-top:10px" hidden target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  <button type="button" class="sw" data-logout>Salir</button>
+ </div>
+</div>
+
+<div id="v-setup" class="auth" hidden>
+ <div class="in"><h1>Falta conectar la base</h1><p>Completá <b>config.js</b> con los datos de Supabase (está en la guía).</p></div>
+</div>
+
+<div id="v-app" hidden>
+ <header id="hdr">
+  <div class="wrap">
+   <div class="hello"><span id="hello"></span><button data-logout>Salir</button></div>
+   <div id="coachMsg"></div>
+   <div class="daynav">
+    <button id="prev" aria-label="Día anterior">‹</button>
+    <div class="lbl"><h1 id="dtitle">Hoy</h1><small id="dsub"></small><button class="today" id="gotoday" hidden>Volver a hoy</button></div>
+    <button id="next" aria-label="Día siguiente">›</button>
+   </div>
+   <div class="big" id="kcal"></div>
+   <div class="macros" id="macros"></div>
+   <div class="week" id="week"></div>
+  </div>
+ </header>
+ <main class="wrap">
+  <div id="p-hoy">
+   <div class="tabs" role="tablist">
+    <button role="tab" id="tab-comidas" aria-selected="true">Comidas</button>
+    <button role="tab" id="tab-entreno" aria-selected="false">Entreno</button>
+   </div>
+   <div id="comidas"></div>
+   <div id="entreno" hidden></div>
+  </div>
+  <div id="p-checkin" hidden></div>
+  <div id="p-progreso" hidden></div>
+  <div id="p-escuela" hidden></div>
+  <p class="sync" id="sync"></p>
+ </main>
+ <nav class="bottom" id="nav">
+  <button data-page="hoy" aria-selected="true"><i>✓</i>Hoy</button>
+  <button data-page="checkin"><i>✎</i>Check-in</button>
+  <button data-page="progreso"><i>↗</i>Progreso</button>
+  <button data-page="escuela" id="navEsc" hidden><i>★</i>Escuela</button>
+ </nav>
+</div>
+
+<script type="module">
+import { sb, configured, CFG, esc, $, num, ytId, ytThumb, safeUrl, openVideo, shrinkImage, dkey, fromKey, WD, WDN, WEEK, MN, fmtDate, dayItems, lineChart } from "../lib.js";
+
+const COACH = CFG.COACH_NAME || "tu coach";
+let me = null, plan = {}, user = null;
+let cur = dkey(new Date()), tab = "comidas", page = "hoy";
+const days = {};
+let checkins = [], lessons = [];
+const LS = "mi-plan-cache-v1";
+
+const toast = t => { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
+const show = v => { for (const x of ["auth", "wait", "setup", "app"]) $("v-" + x).hidden = x !== v; document.body.classList.toggle("noapp", v !== "app"); };
+const status = t => $("sync").textContent = t;
+
+/* ---------- Ingreso ---------- */
+let signup = false;
+function authMode(s) {
+  signup = s; $("aSignup").hidden = !s; $("aErr").textContent = "";
+  $("aTitle").textContent = s ? "Creá tu cuenta" : "Entrá a tu plan";
+  $("aBtn").textContent = s ? "Crear cuenta" : "Entrar";
+  $("aSwitch").textContent = s ? "Ya tengo cuenta: entrar" : "Es mi primera vez: crear cuenta";
+  $("aPass").autocomplete = s ? "new-password" : "current-password";
+}
+$("aSwitch").onclick = () => authMode(!signup);
+$("aForgot").onclick = async () => {
+  const email = $("aEmail").value.trim();
+  if (!email) { $("aErr").textContent = "Escribí tu mail arriba y tocá de nuevo."; return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split("#")[0] });
+  $("aErr").textContent = error ? "No se pudo enviar: " + error.message : "Te mandamos un mail para crear una contraseña nueva.";
+};
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim(), password = $("aPass").value;
+  if (!email || password.length < 6) { $("aErr").textContent = "Poné tu mail y una contraseña de 6 o más caracteres."; return; }
+  $("aBtn").disabled = true; $("aErr").textContent = "";
+  try {
+    if (signup) {
+      const name = $("aName").value.trim();
+      if (!name) throw new Error("Poné tu nombre.");
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, phone: $("aPhone").value.trim() } } });
+      if (error) throw error;
+      if (!data.session) { $("aErr").textContent = "Revisá tu mail para confirmar la cuenta y después entrá."; authMode(false); return; }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw new Error(error.message.includes("Invalid") ? "Mail o contraseña incorrectos." : error.message);
+    }
+    await boot();
+  } catch (err) { $("aErr").textContent = err.message || String(err); }
+  finally { $("aBtn").disabled = false; }
+};
+document.addEventListener("click", async e => { if (e.target.closest("[data-logout]")) { await sb.auth.signOut(); localStorage.removeItem(LS); location.reload(); } });
+$("waitRetry").onclick = () => boot();
+
+async function boot() {
+  if (!configured) { show("setup"); return; }
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { show("auth"); return; }
+  user = session.user;
+  // si hay copia guardada, mostrarla al toque
+  try { const c = JSON.parse(localStorage.getItem(LS) || "null"); if (c && c.uid === user.id) { me = c.me; plan = me.plan || {}; Object.assign(days, c.days || {}); startApp(true); } } catch {}
+  const { data: prof, error } = await sb.from("profiles").select("id,name,email,role,active,tier,plan").eq("id", user.id).maybeSingle();
+  if (error) { if (me) { status("Sin conexión: usando lo último que se guardó"); return; } show("auth"); $("aErr").textContent = "No pudimos conectarnos. Probá de nuevo."; return; }
+  if (!prof || (!prof.active && prof.role !== "coach")) {
+    show("wait");
+    if (CFG.WHATSAPP) { const w = $("waitWa"); w.hidden = false; w.href = "https://wa.me/" + encodeURIComponent(CFG.WHATSAPP) + "?text=" + encodeURIComponent("Hola " + COACH + ", ya me creé la cuenta en la app (" + (prof?.email || user.email) + ")"); }
+    return;
+  }
+  me = prof; plan = prof.plan || {};
+  const since = new Date(); since.setDate(since.getDate() - 70);
+  const [logs, cis, les] = await Promise.all([
+    sb.from("daily_logs").select("day,data").eq("client_id", user.id).gte("day", dkey(since)),
+    sb.from("checkins").select("*").eq("client_id", user.id).order("created_at", { ascending: false }).limit(60),
+    sb.from("lessons").select("*").order("position")
+  ]);
+  for (const r of logs.data || []) if (!pending.has(r.day)) days[r.day] = r.data;
+  checkins = cis.data || []; lessons = les.data || [];
+  cache();
+  startApp(false);
+}
+const cache = () => { try { localStorage.setItem(LS, JSON.stringify({ uid: user.id, me, days })); } catch {} };
+
+function startApp(fromCache) {
+  show("app");
+  $("hello").textContent = "Hola, " + ((me.name || "").split(" ")[0] || "crack");
+  $("navEsc").hidden = !(me.tier === "800" || me.role === "coach");
+  if (page !== "checkin") render();
+  if (!fromCache) status("Plan actualizado ✓");
+}
+// cuando volvés a abrir la app, trae los cambios que hizo tu coach
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && me) boot(); });
+
+/* ---------- Día ---------- */
+const blank = k => ({ done: {}, swap: {}, steps: 0, rday: null });
+const day = k => days[k] || (days[k] = blank(k));
+const dow = k => WD[fromKey(k).getDay()];
+const routineKey = (k, st) => st.rday || dow(k);
+const isTrain = k => { const r = (plan.days || {})[routineKey(k, day(k))]; return !!(r && r.n); };
+const stepGoal = k => isTrain(k) ? num(plan.steps?.train) || 8000 : num(plan.steps?.rest) || 10000;
+const tier800 = () => me && (me.tier === "800" || me.role === "coach");
+
+function itemVal(it, st) {
+  const a = tier800() && st.swap[it.id] != null ? (it.alts || [])[st.swap[it.id]] : null;
+  return a ? { ...a, id: it.id, alts: it.alts } : it;
+}
+function totals(k) {
+  const st = day(k), t = { p: 0, c: 0, g: 0, k: 0 };
+  for (const m of plan.meals || []) for (const raw of m.items || []) {
+    const it = itemVal(raw, st);
+    if (st.done["f." + raw.id]) for (const x in t) t[x] += num(it[x]);
+  }
+  return t;
+}
+function progress(k, st) {
+  st = st || days[k]; if (!st) return { d: 0, n: 0 };
+  const ids = dayItems(plan, dow(k), st.rday || undefined);
+  const d = ids.filter(id => st.done[id]).length;
+  return { d, n: ids.length };
+}
+
+/* ---------- Render ---------- */
+const DN = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+function render() {
+  $("hdr").hidden = page !== "hoy";
+  for (const p of ["hoy", "checkin", "progreso", "escuela"]) $("p-" + p).hidden = p !== page;
+  document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.page === page));
+  if (page === "hoy") { header(); comidas(); entreno(); $("comidas").hidden = tab !== "comidas"; $("entreno").hidden = tab !== "entreno"; $("tab-comidas").setAttribute("aria-selected", tab === "comidas"); $("tab-entreno").setAttribute("aria-selected", tab === "entreno"); }
+  if (page === "checkin") renderCheckin();
+  if (page === "progreso") renderProgreso();
+  if (page === "escuela") renderEscuela();
+}
+function header() {
+  $("coachMsg").innerHTML = plan.msg ? `<div class="msg"><b>Mensaje de ${esc(COACH)}:</b> ${esc(plan.msg)}</div>` : "";
+  const d = fromKey(cur), today = dkey(new Date()), diff = Math.round((fromKey(today) - d) / 864e5);
+  $("dtitle").textContent = diff === 0 ? "Hoy" : diff === 1 ? "Ayer" : diff === -1 ? "Mañana" : DN[d.getDay()][0].toUpperCase() + DN[d.getDay()].slice(1) + " " + d.getDate();
+  $("dsub").textContent = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][d.getDay()] + " " + d.getDate() + " de " + MN[d.getMonth()];
+  $("gotoday").hidden = diff === 0;
+  const G = plan.goal || {}, t = totals(cur), st = day(cur);
+  $("kcal").innerHTML = G.k ? `${Math.round(t.k)}<span> / ${num(G.k)} kcal · faltan ${Math.max(0, num(G.k) - Math.round(t.k))}</span>` : `${Math.round(t.k)}<span> kcal</span>`;
+  $("macros").innerHTML = [["p", "Proteína"], ["c", "Carbos"], ["g", "Grasas"]].map(([x, l]) => {
+    const g = num(G[x]);
+    return `<div class="m"><b>${Math.round(t[x])}<small>${g ? " / " + g : ""} g</small></b><small>${l}${g ? " · faltan " + Math.max(0, g - Math.round(t[x])) : ""}</small><i><u style="width:${g ? Math.min(100, t[x] / g * 100) : 0}%"></u></i></div>`;
+  }).join("") + `<div class="m"><b>${(st.steps || 0).toLocaleString("es-AR")}</b><small>Pasos</small><i><u style="width:${Math.min(100, (st.steps || 0) / stepGoal(cur) * 100)}%"></u></i></div>`;
+  const base = fromKey(cur), off = (base.getDay() + 6) % 7, mon = new Date(base); mon.setDate(base.getDate() - off);
+  let h = "";
+  for (let i = 0; i < 7; i++) {
+    const x = new Date(mon); x.setDate(mon.getDate() + i); const k = dkey(x); const r = progress(k); const full = r.n && r.d === r.n;
+    h += `<button data-k="${k}" class="${k === cur ? "sel " : ""}${full ? "full" : ""}" aria-label="${k}"><b>${x.getDate()}</b>${DN[x.getDay()]}${r.d && !full ? " · " + Math.round(r.d / r.n * 100) + "%" : ""}</button>`;
+  }
+  $("week").innerHTML = h;
+}
+function row(id, name, q, on, { sub = "", photo = "", video = "" } = {}) {
+  const ph = safeUrl(photo), v = ytId(video);
+  return `<li class="it${on ? " on" : ""}" data-id="${esc(id)}"><div class="bgd">✓ Listo</div><div class="row" role="checkbox" tabindex="0" aria-checked="${!!on}">
+   <span class="box"></span>${ph ? `<button class="thumb" data-zoom="${esc(ph)}" aria-label="Ver foto"><img src="${esc(ph)}" alt="" loading="lazy"></button>` : ""}
+   <span class="txt"><span>${esc(name)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${q ? `<span class="q">${esc(q)}</span>` : ""}
+   ${v ? `<button class="play" data-video="${esc(video)}" data-title="${esc(name)}" aria-label="Ver video de ${esc(name)}">▶</button>` : ""}</div></li>`;
+}
+function comidas() {
+  const st = day(cur), meals = plan.meals || [];
+  if (!meals.length) { $("comidas").innerHTML = `<section class="card"><div class="pad" style="padding-top:16px">${esc(COACH)} todavía no cargó tu dieta. Cuando lo haga, aparece acá sola.</div></section>`; return; }
+  $("comidas").innerHTML = meals.map(m => {
+    const its = m.items || [], d = its.filter(it => st.done["f." + it.id]).length;
+    return `<section class="card"><div class="ch"><h2>${esc(m.n)}</h2><span class="cnt${d === its.length ? " done" : ""}">${d === its.length ? "Terminado ✓" : "Te quedan " + (its.length - d) + " de " + its.length}</span></div>
+    ${m.note ? `<p class="pad muted" style="margin:0;font-size:14px;padding-top:0">${esc(m.note)}</p>` : ""}
+    <ul class="items">${its.map(raw => {
+      const it = itemVal(raw, st), alts = tier800() ? (raw.alts || []) : [];
+      return row("f." + raw.id, it.n, it.q, st.done["f." + raw.id], { photo: it.photo }) +
+        (alts.length ? `<li class="swaps"><span class="muted" style="font-size:13px;width:100%">Cambiar por:</span><button class="chip" data-swap="${esc(raw.id)}" data-alt="" aria-pressed="${st.swap[raw.id] == null}">${esc(raw.n)}</button>${alts.map((a, i) => `<button class="chip" data-swap="${esc(raw.id)}" data-alt="${i}" aria-pressed="${st.swap[raw.id] === i}">${esc(a.n)}${a.q ? " " + esc(a.q) : ""}</button>`).join("")}</li>` : "");
+    }).join("")}</ul></section>`;
+  }).join("") + `<p class="hint">Tocá o deslizá a la derecha para tachar. Tocá de nuevo para destachar.</p>`;
+}
+function entreno() {
+  const st = day(cur), g = stepGoal(cur), rk = routineKey(cur, st), D = plan.days || {}, R = D[rk];
+  const ex = R && R.n ? R.ex || [] : [], fd = ex.filter(e => st.done["e." + e.id]).length;
+  const trainDays = WEEK.filter(k => D[k] && D[k].n);
+  $("entreno").innerHTML = `
+  <section class="card"><div class="ch"><h2>Pasos</h2><span class="cnt${st.steps >= g ? " done" : ""}">${st.steps >= g ? "Meta cumplida ✓" : "Faltan " + Math.max(0, g - (st.steps || 0)).toLocaleString("es-AR")}</span></div>
+   <div class="pad"><div class="steps"><input id="stepsIn" type="number" inputmode="numeric" min="0" aria-label="Pasos de hoy" value="${st.steps || ""}" placeholder="0">
+   <button class="chip" data-add="1000">+1.000</button><button class="chip" data-add="2500">+2.500</button></div>
+   <div class="bar"><u style="width:${Math.min(100, (st.steps || 0) / g * 100)}%"></u></div>
+   <p class="muted" style="font-size:14px;margin:8px 0 0">Meta de hoy: ${g.toLocaleString("es-AR")} pasos</p></div></section>
+  <section class="card"><div class="ch"><h2>${R && R.n ? esc(R.n) : "Entreno"}</h2>${ex.length ? `<span class="cnt${fd === ex.length ? " done" : ""}">${fd === ex.length ? "Terminado ✓" : fd + " de " + ex.length}</span>` : ""}</div>
+   ${trainDays.length ? `<div class="opts"><span class="t">¿Qué rutina hacés hoy?</span>${trainDays.map(k => `<button class="chip" data-rday="${k}" aria-pressed="${rk === k}">${WDN[k].slice(0, 3)} · ${esc(D[k].n)}</button>`).join("")}</div>` : ""}
+   ${R && R.note ? `<p class="pad muted" style="margin:0;font-size:14px">${esc(R.note)}</p>` : ""}
+   ${ex.length ? `<ul class="items">${ex.map(e => row("e." + e.id, e.n, e.s, st.done["e." + e.id], { sub: e.tip, video: e.video })).join("")}</ul>` : `<div class="pad muted">${trainDays.length ? "Hoy es descanso. Si querés entrenar igual, elegí una rutina arriba." : esc(COACH) + " todavía no cargó tu rutina."}</div>`}
+  </section>`;
+}
+
+/* ---------- Guardar ---------- */
+const timers = {}, pending = new Set();
+function persist(k) {
+  cache();
+  clearTimeout(timers[k]); pending.add(k); status("Guardando…");
+  timers[k] = setTimeout(async () => {
+    const st = days[k], p = progress(k, st);
+    const { error } = await sb.from("daily_logs").upsert({ client_id: user.id, day: k, data: st, done: p.d, total: p.n }, { onConflict: "client_id,day" });
+    pending.delete(k);
+    status(error ? "No se pudo guardar, quedó en este celu. Se reintenta al tachar de nuevo." : "Guardado ✓");
+  }, 600);
+}
+function toggle(id) {
+  const st = day(cur); st.done[id] = !st.done[id]; if (!st.done[id]) delete st.done[id];
+  if (navigator.vibrate) try { navigator.vibrate(10); } catch {}
+  persist(cur); render();
+}
+
+/* ---------- Check-in ---------- */
+const QS = [["dieta", "¿Cuánto cumpliste la dieta?"], ["entreno", "¿Cuánto cumpliste el entreno?"], ["energia", "Energía"], ["sueno", "Sueño"], ["hambre", "Hambre (1 = nada, 5 = mucha)"], ["estres", "Estrés (1 = nada, 5 = mucho)"]];
+const PH = ["Frente", "Perfil", "Espalda"];
+let ciForm = { a: {}, files: [null, null, null] }, ciUrls = {};
+async function renderCheckin() {
+  const last = checkins[0];
+  const daysSince = last ? Math.floor((Date.now() - new Date(last.created_at)) / 864e5) : null;
+  $("p-checkin").innerHTML = `<div style="height:calc(14px + env(safe-area-inset-top))"></div>
+  <section class="card"><div class="ch"><h2>Check-in semanal</h2><span class="cnt" style="white-space:normal;text-align:right">${last ? "Último: " + (daysSince === 0 ? "hoy" : "hace " + daysSince + (daysSince === 1 ? " día" : " días")) : "Es el primero"}</span></div>
+  <form class="pad" id="ciForm">
+   <div class="grid2"><label class="f"><span>Peso en ayunas (kg)</span><input id="ciW" inputmode="decimal" placeholder="${last?.weight ?? "80,5"}"></label>
+   <label class="f"><span>Cintura (cm)</span><input id="ciC" inputmode="decimal" placeholder="${last?.waist ?? "85"}"></label></div>
+   ${QS.map(([k, l]) => `<div class="f" style="margin-bottom:12px"><span class="muted" style="font-size:14px;display:block;margin-bottom:4px">${l}</span><div class="scale">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-q="${k}" data-v="${n}" aria-pressed="${ciForm.a[k] === n}">${n}</button>`).join("")}</div></div>`).join("")}
+   <label class="f"><span>¿Qué salió bien esta semana?</span><textarea id="ciGood" rows="2"></textarea></label>
+   <label class="f"><span>¿Qué te costó?</span><textarea id="ciHard" rows="2"></textarea></label>
+   <label class="f"><span>¿Algo más para ${esc(COACH)}?</span><textarea id="ciMore" rows="2"></textarea></label>
+   <span class="muted" style="font-size:14px;display:block;margin-bottom:6px">Fotos (opcional, solo las ve ${esc(COACH)})</span>
+   <div class="photos">${PH.map((l, i) => `<label class="ph" id="ph${i}">${ciForm.files[i] ? `<img src="${URL.createObjectURL(ciForm.files[i])}" alt="">` : `<span>+ ${l}</span>`}<input type="file" accept="image/*" data-ph="${i}" aria-label="Foto ${l}"></label>`).join("")}</div>
+   <div class="err" id="ciErr" role="alert"></div>
+   <button class="btn" id="ciSend">Enviar check-in</button>
+  </form></section>
+  <section class="card"><div class="ch"><h2>Tus check-ins</h2></div>${checkins.length ? checkins.map(c => `<div class="ci"><b>${fmtDate(c.created_at)}</b> · ${c.weight ?? "—"} kg${c.waist ? " · " + c.waist + " cm" : ""}
+   ${c.coach_reply ? `<div class="reply"><b>${esc(COACH)}:</b> ${esc(c.coach_reply)}</div>` : `<div class="muted" style="font-size:14px">${c.seen ? "Visto por " + esc(COACH) : "Enviado, esperando respuesta"}</div>`}</div>`).join("") : `<p class="pad muted">Todavía no mandaste ninguno.</p>`}</section>`;
+}
+async function sendCheckin() {
+  const err = $("ciErr"), btn = $("ciSend"); err.textContent = "";
+  const w = num($("ciW").value), c = num($("ciC").value);
+  if (!w) { err.textContent = "Poné tu peso."; return; }
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    const photos = [], ts = Date.now();
+    for (let i = 0; i < 3; i++) {
+      const f = ciForm.files[i]; if (!f) continue;
+      const blob = await shrinkImage(f);
+      const path = `${user.id}/${ts}-${PH[i].toLowerCase()}.jpg`;
+      const { error } = await sb.storage.from("checkins").upload(path, blob, { contentType: "image/jpeg" });
+      if (error) throw new Error("No se pudo subir la foto: " + error.message);
+      photos.push(path);
+    }
+    const answers = { ...ciForm.a, bien: $("ciGood").value.trim(), costo: $("ciHard").value.trim(), mas: $("ciMore").value.trim() };
+    const { data, error } = await sb.from("checkins").insert({ client_id: user.id, weight: w, waist: c || null, answers, photos }).select().single();
+    if (error) throw error;
+    checkins.unshift(data); ciForm = { a: {}, files: [null, null, null] };
+    toast("¡Check-in enviado! " + COACH + " ya lo puede ver.");
+    renderCheckin(); scrollTo(0, 0);
+  } catch (e) { err.textContent = e.message || String(e); btn.disabled = false; btn.textContent = "Enviar check-in"; }
+}
+
+/* ---------- Progreso ---------- */
+function renderProgreso() {
+  const asc = [...checkins].reverse();
+  const lab = c => { const d = new Date(c.created_at); return d.getDate() + " " + MN[d.getMonth()].slice(0, 3); };
+  const ws = asc.filter(c => c.weight != null).map(c => ({ y: +c.weight, label: lab(c) }));
+  const cs = asc.filter(c => c.waist != null).map(c => ({ y: +c.waist, label: lab(c) }));
+  const pct = n => { let d = 0, t = 0; for (let i = 0; i < n; i++) { const x = new Date(); x.setDate(x.getDate() - i); const p = progress(dkey(x)); d += p.d; t += p.n || dayItems(plan, WD[x.getDay()]).length; } return t ? Math.round(d / t * 100) : 0; };
+  let streak = 0; for (let i = 0; i < 365; i++) { const x = new Date(); x.setDate(x.getDate() - i); const p = progress(dkey(x)); if (p.n && p.d / p.n >= .8) streak++; else if (i > 0) break; }
+  $("p-progreso").innerHTML = `<div style="height:calc(14px + env(safe-area-inset-top))"></div>
+  <section class="card"><div class="ch"><h2>Cumplimiento</h2></div><div class="stat">
+   <div><b>${pct(7)}%</b><small>Últimos 7 días</small></div><div><b>${pct(28)}%</b><small>Últimas 4 semanas</small></div><div><b>${streak}</b><small>Días seguidos al 80%+</small></div></div></section>
+  <section class="card"><div class="ch"><h2>Peso</h2></div><div class="pad">${lineChart(ws, { unit: "kg" })}</div></section>
+  <section class="card"><div class="ch"><h2>Cintura</h2></div><div class="pad">${lineChart(cs, { unit: "cm" })}</div></section>`;
+}
+
+/* ---------- Escuela ---------- */
+function renderEscuela() {
+  $("p-escuela").innerHTML = `<div style="height:calc(14px + env(safe-area-inset-top))"></div>
+  <section class="card"><div class="ch"><h2>La Escuela</h2><span class="cnt">${lessons.length} clases</span></div>
+  <p class="pad muted" style="margin:0">Para que aprendas a armarte tu comida y tu entreno solo.</p>
+  ${lessons.length ? lessons.map((l, i) => { const v = ytId(l.video_url); return `<button class="lesson" data-lesson="${i}">${v ? `<img src="${ytThumb(v)}" alt="" loading="lazy">` : ""}<span><span class="n">Clase ${i + 1}</span><br><b>${esc(l.title)}</b></span></button>`; }).join("") : `<p class="pad muted">Pronto vas a ver las clases acá.</p>`}</section>`;
+}
+function openLesson(i) {
+  const l = lessons[i]; openVideo(l.video_url, l.title);
+  if (l.body) { const b = document.createElement("div"); b.className = "vbody"; b.textContent = l.body; $("vmodal").querySelector(".vbox").appendChild(b); }
+}
+function zoom(src) {
+  let d = $("zmodal"); if (!d) { d = document.createElement("dialog"); d.id = "zmodal"; d.addEventListener("click", () => d.close()); document.body.appendChild(d); }
+  d.innerHTML = `<div class="vbox zoom"><img src="${esc(src)}" alt="Foto de la comida"></div>`; d.showModal();
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,.row"); if (!t || !me) return;
+  if (t.dataset.zoom) { e.stopPropagation(); zoom(t.dataset.zoom); return; }
+  if (t.dataset.video) { e.stopPropagation(); openVideo(t.dataset.video, t.dataset.title); return; }
+  if (t.dataset.page) { page = t.dataset.page; render(); scrollTo(0, 0); return; }
+  if (t.dataset.lesson != null) { openLesson(+t.dataset.lesson); return; }
+  if (t.dataset.q) { ciForm.a[t.dataset.q] = +t.dataset.v; t.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === t)); return; }
+  const st = day(cur);
+  if (t.classList.contains("row")) { if (!t.dataset.swiped) toggle(t.parentNode.dataset.id); delete t.dataset.swiped; return; }
+  if (t.id === "prev" || t.id === "next") { const d = fromKey(cur); d.setDate(d.getDate() + (t.id === "prev" ? -1 : 1)); cur = dkey(d); render(); return; }
+  if (t.id === "gotoday") { cur = dkey(new Date()); render(); return; }
+  if (t.id === "tab-comidas" || t.id === "tab-entreno") { tab = t.id.slice(4); render(); return; }
+  if (t.dataset.k) { cur = t.dataset.k; render(); return; }
+  if (t.dataset.swap) { const id = t.dataset.swap; if (t.dataset.alt === "") delete st.swap[id]; else st.swap[id] = +t.dataset.alt; persist(cur); render(); return; }
+  if (t.dataset.rday) { st.rday = t.dataset.rday === dow(cur) ? null : t.dataset.rday; persist(cur); render(); return; }
+  if (t.dataset.add) { st.steps = (st.steps || 0) + Number(t.dataset.add); persist(cur); render(); return; }
+});
+document.addEventListener("submit", e => { if (e.target.id === "ciForm") { e.preventDefault(); sendCheckin(); } });
+document.addEventListener("keydown", e => { const r = e.target.closest?.(".row"); if (r && e.target === r && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(r.parentNode.dataset.id); } });
+document.addEventListener("change", e => {
+  if (e.target.id === "stepsIn") { day(cur).steps = Math.max(0, parseInt(e.target.value) || 0); persist(cur); render(); }
+  if (e.target.dataset.ph != null) { const i = +e.target.dataset.ph, f = e.target.files[0]; if (!f) return; ciForm.files[i] = f; const l = $("ph" + i); l.querySelector("span")?.remove(); l.querySelector("img")?.remove(); const img = document.createElement("img"); img.src = URL.createObjectURL(f); img.alt = ""; l.prepend(img); }
+});
+// deslizar para tachar
+let sw = null;
+document.addEventListener("pointerdown", e => { const r = e.target.closest(".row"); if (!r || e.target.closest("button")) return; sw = { r, x: e.clientX, y: e.clientY, dx: 0, on: false }; });
+document.addEventListener("pointermove", e => { if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (!sw.on && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) { sw.on = true; sw.r.style.transition = "none"; }
+  if (sw.on) { sw.dx = Math.max(0, dx); sw.r.style.transform = `translateX(${sw.dx}px)`; } });
+const end = () => { if (!sw) return; const { r, dx, on } = sw; sw = null; r.style.transition = ""; r.style.transform = "";
+  if (on) { r.dataset.swiped = "1"; if (dx > 80) toggle(r.parentNode.dataset.id); setTimeout(() => delete r.dataset.swiped, 50); } };
+document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+
+let lastToday = dkey(new Date());
+setInterval(() => { const k = dkey(new Date()); if (k !== lastToday) { if (cur === lastToday) cur = k; lastToday = k; if (me) render(); } }, 60000);
+
+// Link de "olvidé la contraseña": deja poner una nueva
+if (sb) sb.auth.onAuthStateChange(async (ev) => {
+  if (ev === "PASSWORD_RECOVERY") {
+    const p = prompt("Escribí tu nueva contraseña (mínimo 6):");
+    if (p && p.length >= 6) { const { error } = await sb.auth.updateUser({ password: p }); toast(error ? "No se pudo cambiar: " + error.message : "Contraseña cambiada ✓"); }
+  }
+});
+boot();
+</script>
+</body>
+</html>

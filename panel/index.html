@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png?v=2">
+<title>Panel del coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#0f0f0f);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e4df,#2c2c2c);--acc:#E8590C;--acc2:light-dark(#fff1e8,#2a1608);--ok:light-dark(#1f7a4a,#5cd394);--warn:light-dark(#b54708,#fdb022);--err:light-dark(#b42318,#ff8a80)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.15}
+h1{font-size:28px}h2{font-size:20px}h3{font-size:17px}
+.muted{color:var(--mut)}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:#111;color:#fff;padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside .brand{font:700 20px Outfit;padding:0 10px 16px}
+aside .brand small{display:block;font:13px Inter;color:#999}
+aside button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:#ccc;font:500 15px Inter;text-align:left;padding:10px;border-radius:10px;cursor:pointer}
+aside button:hover{background:#1d1d1d}
+aside button[aria-current=true]{background:var(--acc);color:#fff}
+aside .badge{background:#fff;color:#111;border-radius:999px;font:600 12px Inter;padding:1px 8px}
+aside .sp{flex:1}
+aside a{color:#999;font-size:13px;padding:6px 10px}
+main{padding:24px 28px 80px;max-width:1200px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:600 14px Inter;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost{background:none;border-color:transparent;color:var(--mut);padding:0 8px}
+.btn.danger{background:none;color:var(--err);border-color:var(--line)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+input,textarea,select{font:14px Inter;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--bg);color:var(--ink);width:100%}
+textarea{resize:vertical}
+input.n{width:64px;text-align:right}
+label.f{display:block;font-size:13px;color:var(--mut)}
+label.f>span{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse}
+th{font:600 12px Inter;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--acc2)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font:600 12px Inter;background:var(--line)}
+.pill.acc{background:var(--acc2);color:var(--acc)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.bars{display:flex;gap:3px;align-items:flex-end;height:28px}
+.bars i{width:9px;background:var(--line);border-radius:2px;display:block}
+.bars i.on{background:var(--acc)}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.meal{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.meal .mh{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--acc2)}
+.meal .mh input.name{font:600 16px Outfit;max-width:280px}
+.meal table td{padding:5px 6px}
+.meal tr.alt td{background:color-mix(in srgb,var(--acc2) 45%,transparent)}
+.meal tr.alt td:first-child{padding-left:28px}
+.ph{width:38px;height:38px;border-radius:8px;object-fit:cover;background:var(--line);display:block}
+.phbtn{position:relative;width:38px;height:38px;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center;cursor:pointer;color:var(--mut);font-size:16px;overflow:hidden;flex:none}
+.phbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.phbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.totals{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.totals b{font:700 18px Outfit}
+.totals .off{color:var(--warn)}
+.sticky{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5;flex-wrap:wrap}
+.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}
+.yt{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--line);display:block;cursor:pointer;border:0;padding:0}
+.ci{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.ci .photos{display:flex;gap:8px;flex-wrap:wrap}
+.ci .photos img{width:96px;height:128px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:var(--line)}
+.qa{display:grid;grid-template-columns:repeat(3,auto);gap:4px 14px;font-size:14px;justify-content:start}
+.txtans{font-size:14px;margin-top:8px;white-space:pre-line}
+.txtans b{color:var(--mut);font-weight:600}
+.chart{width:100%;height:auto;color:var(--ink)}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.auth{min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;padding:20px}
+.auth form{width:100%;max-width:360px}
+.auth input{background:#1d1d1d;border-color:#333;color:#fff;height:46px;margin-bottom:10px;font-size:15px}
+.auth .btn{width:100%;justify-content:center;height:46px}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:6px 0}
+.toast{position:fixed;right:24px;bottom:24px;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;box-shadow:0 4px 20px #0005}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px);width:100%}
+dialog::backdrop{background:#000c}
+.vbox{background:#111;color:#fff;border-radius:16px;overflow:hidden}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.vhead button{background:#222;color:#fff;border:0;border-radius:10px;width:36px;height:36px;cursor:pointer}
+.vframe{position:relative;aspect-ratio:9/16;max-height:80vh;margin:0 auto}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.zoom img{width:100%;display:block}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}aside .sp,aside .brand small{display:none}main{padding:16px}.ci{grid-template-columns:1fr}.daygrid{grid-template-columns:1fr}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<div id="v-auth" class="auth" hidden>
+ <form id="loginForm">
+  <h1 style="margin-bottom:6px">Panel del coach</h1>
+  <p class="muted" style="margin:0 0 18px">Entrá con tu cuenta de coach.</p>
+  <input id="lEmail" type="email" autocomplete="email" placeholder="Tu mail" aria-label="Tu mail">
+  <input id="lPass" type="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña">
+  <div class="err" id="lErr" role="alert"></div>
+  <button class="btn">Entrar</button>
+ </form>
+</div>
+<div id="v-setup" class="auth" hidden><div><h1>Falta conectar la base</h1><p class="muted">Completá <b>config.js</b> con los datos de Supabase (está en la guía).</p></div></div>
+
+<div id="v-app" class="layout" hidden>
+ <aside>
+  <div class="brand">Panel<small id="whoami"></small></div>
+  <button data-view="clientes">Clientes <span class="badge" id="bPend" hidden></span></button>
+  <button data-view="checkins">Check-ins <span class="badge" id="bCi" hidden></span></button>
+  <button data-view="ejercicios">Videos de ejercicios</button>
+  <button data-view="alimentos">Alimentos</button>
+  <button data-view="escuela">Escuela</button>
+  <button data-view="plantillas">Plantillas</button>
+  <div class="sp"></div>
+  <a href="../clientes/" target="_blank" rel="noopener">Ver la app del cliente ↗</a>
+  <button id="logout">Salir</button>
+ </aside>
+ <main id="main"></main>
+</div>
+
+<datalist id="dlFoods"></datalist>
+<datalist id="dlEx"></datalist>
+
+<script type="module">
+import { sb, configured, CFG, esc, $, num, uid, ytId, ytThumb, safeUrl, openVideo, shrinkImage, dkey, WD, WDN, WEEK, MN, fmtDate, dayItems, lineChart } from "../lib.js";
+
+let me = null, view = "clientes";
+let clients = [], logs = [], cis = [], exercises = [], foods = [], lessons = [], templates = [];
+let sel = null;          // { kind:"client"|"template", id, plan, tab }
+let dirty = false;
+
+const toast = t => { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2800); };
+const show = v => { for (const x of ["auth", "setup", "app"]) $("v-" + x).hidden = x !== v; };
+const clone = o => JSON.parse(JSON.stringify(o ?? {}));
+const waLink = (phone, text) => { const p = String(phone || "").replace(/\D/g, ""); return p ? `https://wa.me/${p}?text=${encodeURIComponent(text || "")}` : ""; };
+const fail = (error, what) => { if (error) { toast("No se pudo " + what + ": " + error.message); return true; } return false; };
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Ingreso ---------- */
+$("loginForm").onsubmit = async e => {
+  e.preventDefault(); $("lErr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
+  if (error) { $("lErr").textContent = "Mail o contraseña incorrectos."; return; }
+  boot();
+};
+$("logout").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+async function boot() {
+  if (!configured) { show("setup"); return; }
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { show("auth"); return; }
+  const { data: p } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
+  if (!p || p.role !== "coach") { show("auth"); $("lErr").textContent = "Esta cuenta no es de coach. Corré el último paso de la guía (la línea de SQL) con tu mail."; await sb.auth.signOut(); return; }
+  me = p; $("whoami").textContent = p.email;
+  show("app");
+  await loadAll();
+  go(location.hash.slice(1) || "clientes");
+}
+async function loadAll() {
+  const since = new Date(); since.setDate(since.getDate() - 28);
+  const [a, b, c, d, f, g, h] = await Promise.all([
+    sb.from("profiles").select("*").order("created_at", { ascending: false }),
+    sb.from("daily_logs").select("client_id,day,done,total").gte("day", dkey(since)),
+    sb.from("checkins").select("*").order("created_at", { ascending: false }).limit(500),
+    sb.from("exercises").select("*").order("name"),
+    sb.from("foods").select("*").order("name"),
+    sb.from("lessons").select("*").order("position"),
+    sb.from("templates").select("*").order("name")
+  ]);
+  for (const r of [a, b, c, d, f, g, h]) if (r.error) toast("Error cargando datos: " + r.error.message);
+  clients = (a.data || []).filter(x => x.role !== "coach"); logs = b.data || []; cis = c.data || [];
+  exercises = d.data || []; foods = f.data || []; lessons = g.data || []; templates = h.data || [];
+  $("dlFoods").innerHTML = foods.map(x => `<option value="${esc(x.name)}">`).join("");
+  $("dlEx").innerHTML = exercises.map(x => `<option value="${esc(x.name)}">`).join("");
+  const pend = clients.filter(x => !x.active).length, unseen = cis.filter(x => !x.seen).length;
+  $("bPend").hidden = !pend; $("bPend").textContent = pend;
+  $("bCi").hidden = !unseen; $("bCi").textContent = unseen;
+}
+function go(v) {
+  if (dirty && !confirm("Tenés cambios sin guardar en el plan. ¿Salir igual?")) return;
+  dirty = false;
+  const [base, id] = v.split("/"); view = base; sel = null;
+  document.querySelectorAll("aside [data-view]").forEach(b => b.setAttribute("aria-current", b.dataset.view === base));
+  history.replaceState(null, "", "#" + v);
+  if (base === "cliente" && id) openClient(id);
+  else if (base === "plantilla" && id) openTemplate(+id);
+  else ({ clientes: vClientes, checkins: vCheckins, ejercicios: vEjercicios, alimentos: vAlimentos, escuela: vEscuela, plantillas: vPlantillas }[base] || vClientes)();
+  scrollTo(0, 0);
+}
+
+/* ---------- Clientes ---------- */
+function adherence(cid, n = 7) {
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); const k = dkey(x); const r = logs.find(l => l.client_id === cid && l.day === k); out.push(r && r.total ? r.done / r.total : 0); }
+  return out;
+}
+const avg = a => a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length * 100) : 0;
+function lastCi(cid) { return cis.find(c => c.client_id === cid); }
+function vClientes() {
+  const pend = clients.filter(c => !c.active), act = clients.filter(c => c.active);
+  $("main").innerHTML = `<div class="top"><h1>Clientes</h1><span class="muted">${act.length} activos</span></div>
+  ${pend.length ? `<div class="card" style="border-color:var(--acc)"><h3 style="margin-bottom:8px">Esperando que los actives (${pend.length})</h3>
+   <table><tr><th>Nombre</th><th>Mail</th><th>WhatsApp</th><th>Se registró</th><th></th></tr>
+   ${pend.map(c => `<tr><td><b>${esc(c.name || "—")}</b></td><td>${esc(c.email)}</td><td>${esc(c.phone || "")}</td><td>${fmtDate(c.created_at)}</td>
+    <td class="row" style="justify-content:flex-end"><button class="btn sm" data-open="${c.id}">Armar plan y activar</button><button class="btn danger sm" data-delclient="${c.id}">Borrar</button></td></tr>`).join("")}</table></div>` : ""}
+  <div class="card">${act.length ? `<table><tr><th>Cliente</th><th>Plan</th><th>Últimos 7 días</th><th>Cumplimiento</th><th>Último check-in</th><th>Peso</th></tr>
+   ${act.map(c => { const a = adherence(c.id), l = lastCi(c.id), ds = l ? Math.floor((Date.now() - new Date(l.created_at)) / 864e5) : null; const pc = avg(a);
+     return `<tr class="click" data-open="${c.id}"><td><b>${esc(c.name || c.email)}</b><br><span class="muted" style="font-size:13px">${esc(c.email)}</span></td>
+     <td><span class="pill ${c.tier === "800" ? "acc" : ""}">$${c.tier}</span></td>
+     <td><div class="bars" aria-label="Cumplimiento diario">${a.map(x => `<i class="${x ? "on" : ""}" style="height:${Math.max(3, x * 28)}px"></i>`).join("")}</div></td>
+     <td><span class="pill ${pc >= 80 ? "ok" : pc >= 50 ? "" : "warn"}">${pc}%</span></td>
+     <td>${l ? (ds === 0 ? "Hoy" : "Hace " + ds + " d") + (l.seen ? "" : ` <span class="pill acc">nuevo</span>`) : `<span class="muted">Nunca</span>`}${ds != null && ds > 8 ? ` <span class="pill warn">atrasado</span>` : ""}</td>
+     <td>${l?.weight ?? "—"}</td></tr>`; }).join("")}</table>` : `<div class="empty">Todavía no hay clientes activos. Pasales el link de la app: <b>${esc(location.href.replace(/panel\/?.*$/, "clientes/"))}</b></div>`}</div>`;
+}
+
+/* ---------- Ficha del cliente ---------- */
+function normPlan(p) {
+  p = clone(p);
+  p.goal = p.goal || { p: "", c: "", g: "", k: "" };
+  p.meals = p.meals || [];
+  p.days = p.days || {};
+  p.steps = p.steps || { train: 8000, rest: 10000 };
+  for (const m of p.meals) { m.items = m.items || []; for (const it of m.items) { it.id = it.id || uid(); it.alts = it.alts || []; } }
+  for (const k of WEEK) { const d = p.days[k] || (p.days[k] = { n: "", ex: [] }); d.ex = d.ex || []; for (const e of d.ex) e.id = e.id || uid(); }
+  return p;
+}
+function openClient(id) {
+  const c = clients.find(x => x.id === id); if (!c) { vClientes(); return; }
+  view = "clientes"; document.querySelectorAll("aside [data-view]").forEach(b => b.setAttribute("aria-current", b.dataset.view === "clientes"));
+  sel = { kind: "client", id, plan: normPlan(c.plan), tab: sel?.id === id ? sel.tab : (c.active ? "dieta" : "dieta") };
+  renderClient();
+}
+function renderClient() {
+  const c = clients.find(x => x.id === sel.id), wa = waLink(c.phone, `Hola ${(c.name || "").split(" ")[0]}! `);
+  const appUrl = location.href.replace(/panel\/?.*$/, "clientes/");
+  $("main").innerHTML = `<div class="top"><div><button class="btn ghost" data-go="clientes">← Clientes</button><h1>${esc(c.name || c.email)}</h1>
+   <span class="muted">${esc(c.email)}${c.phone ? " · " + esc(c.phone) : ""}</span></div>
+   <div class="row">${wa ? `<a class="btn sec" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div></div>
+  <div class="card"><div class="row" style="align-items:flex-end">
+   <label class="f" style="width:auto"><span>Estado</span><select id="cActive" style="width:160px"><option value="1" ${c.active ? "selected" : ""}>Activo</option><option value="0" ${!c.active ? "selected" : ""}>Sin activar / pausado</option></select></label>
+   <label class="f" style="width:auto"><span>Plan</span><select id="cTier" style="width:220px"><option value="500" ${c.tier === "500" ? "selected" : ""}>$500 (menú fijo)</option><option value="800" ${c.tier === "800" ? "selected" : ""}>$800 (reemplazos + Escuela)</option></select></label>
+   <label class="f" style="flex:1;min-width:240px"><span>Notas tuyas (el cliente no las ve)</span><input id="cNotes" value="${esc(c.coach_notes || "")}"></label>
+   <button class="btn sec" id="saveInfo">Guardar datos</button></div>
+   ${!c.active ? `<p class="muted" style="margin:10px 0 0;font-size:14px">Armale el plan abajo, guardalo y después poné <b>Activo</b>. Cuando lo actives, avisale por WhatsApp que ya puede entrar a ${esc(appUrl)}</p>` : ""}</div>
+  <div class="tabs" role="tablist">${[["dieta", "Dieta"], ["rutina", "Rutina"], ["checkins", "Check-ins"], ["progreso", "Progreso"]].map(([k, l]) => `<button role="tab" data-ctab="${k}" aria-selected="${sel.tab === k}">${l}</button>`).join("")}</div>
+  <div id="ctab"></div>`;
+  renderTab();
+}
+function renderTab() {
+  const box = $("ctab");
+  if (sel.tab === "dieta") box.innerHTML = dietEditor() + saveBar();
+  if (sel.tab === "rutina") box.innerHTML = routineEditor() + saveBar();
+  if (sel.tab === "checkins") box.innerHTML = cis.filter(x => x.client_id === sel.id).map(ciCard).join("") || `<div class="card empty">Todavía no mandó check-ins.</div>`;
+  if (sel.tab === "progreso") box.innerHTML = progressView(sel.id);
+  if (sel.tab === "checkins") loadPhotos();
+  updTotals();
+}
+function saveBar() {
+  const isT = sel.kind === "template";
+  return `<div class="sticky"><button class="btn" id="savePlan">${isT ? "Guardar plantilla" : "Guardar y actualizar en la app del cliente"}</button>
+  ${!isT ? `<select id="tplSel" style="width:220px"><option value="">Cargar una plantilla…</option>${templates.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+   <button class="btn sec" id="saveAsTpl">Guardar como plantilla</button>` : ""}
+  <span class="muted" id="dirtyMsg">${dirty ? "Cambios sin guardar" : ""}</span></div>`;
+}
+const markDirty = () => { dirty = true; const m = $("dirtyMsg"); if (m) m.textContent = "Cambios sin guardar"; };
+
+/* ----- Editor de dieta ----- */
+const MAC = [["p", "P"], ["c", "C"], ["g", "G"], ["k", "kcal"]];
+function photoCell(path, url) {
+  const u = safeUrl(url);
+  return `<label class="phbtn" title="Subir foto">${u ? `<img src="${esc(u)}" alt="">` : "📷"}<input type="file" accept="image/*" data-upload="${path}"></label>`;
+}
+function itemRow(path, it, isAlt) {
+  return `<tr class="${isAlt ? "alt" : ""}"><td><div class="row" style="flex-wrap:nowrap;gap:6px">${isAlt ? `<span class="muted" style="font-size:12px">o</span>` : ""}<input list="dlFoods" data-p="${path}.n" data-lib="food" value="${esc(it.n)}" placeholder="${isAlt ? "Reemplazo" : "Alimento"}" style="min-width:160px"></div></td>
+   <td><input data-p="${path}.q" value="${esc(it.q)}" placeholder="150 g" style="width:120px"></td>
+   ${MAC.map(([k]) => `<td><input class="n" inputmode="decimal" data-p="${path}.${k}" data-num value="${esc(it[k] ?? "")}"></td>`).join("")}
+   <td>${photoCell(path + ".photo", it.photo)}</td>
+   <td class="row" style="flex-wrap:nowrap;gap:2px">${!isAlt ? `<button class="btn ghost sm" data-addalt="${path}" title="Agregar reemplazo (plan $800)">+ reemplazo</button>` : ""}<button class="btn ghost sm" data-del="${path}" aria-label="Borrar">✕</button></td></tr>`;
+}
+function dietEditor() {
+  const P = sel.plan, G = P.goal;
+  return `<div class="card"><div class="row" style="align-items:flex-end">
+   ${MAC.map(([k, l]) => `<label class="f" style="width:90px"><span>Meta ${l}${k !== "k" ? " (g)" : ""}</span><input inputmode="decimal" data-p="goal.${k}" data-num value="${esc(G[k] ?? "")}"></label>`).join("")}
+   <div style="flex:1"></div><div class="totals" id="totals"></div></div>
+   <label class="f" style="margin-top:12px"><span>Mensaje para el cliente (le aparece arriba en la app)</span><textarea data-p="msg" rows="2" placeholder="Ej: esta semana subimos 20 g de arroz en la comida 3. ¡Vamos!">${esc(P.msg || "")}</textarea></label></div>
+  ${P.meals.map((m, i) => `<div class="meal"><div class="mh"><input class="name" data-p="meals.${i}.n" value="${esc(m.n)}" placeholder="Nombre de la comida">
+    <input data-p="meals.${i}.note" value="${esc(m.note || "")}" placeholder="Nota (opcional), ej: antes de entrenar">
+    <button class="btn ghost sm" data-move="meals.${i}" data-dir="-1" aria-label="Subir">↑</button><button class="btn ghost sm" data-move="meals.${i}" data-dir="1" aria-label="Bajar">↓</button><button class="btn ghost sm" data-del="meals.${i}" aria-label="Borrar comida">✕</button></div>
+   <table><tr><th>Alimento</th><th>Cantidad</th><th>Prot</th><th>Carbs</th><th>Grasa</th><th>kcal</th><th>Foto</th><th></th></tr>
+   ${m.items.map((it, j) => itemRow(`meals.${i}.items.${j}`, it, false) + (it.alts || []).map((a, k) => itemRow(`meals.${i}.items.${j}.alts.${k}`, a, true)).join("")).join("")}</table>
+   <div style="padding:8px 12px"><button class="btn sec sm" data-additem="${i}">+ Alimento</button></div></div>`).join("")}
+  <button class="btn sec" data-addmeal>+ Agregar comida</button>
+  <p class="muted" style="font-size:13px">Tip: si escribís un alimento que está en tu lista de <b>Alimentos</b>, se completan solos la cantidad, los macros y la foto. Los reemplazos solo los ven los clientes del plan $800.</p>`;
+}
+function updTotals() {
+  const el = $("totals"); if (!el || !sel) return;
+  const t = { p: 0, c: 0, g: 0, k: 0 };
+  for (const m of sel.plan.meals) for (const it of m.items) for (const x in t) t[x] += num(it[x]);
+  const G = sel.plan.goal;
+  el.innerHTML = `<span class="muted">Suma del menú:</span>` + MAC.map(([k, l]) => { const g = num(G[k]), off = g && Math.abs(t[k] - g) / g > .05; return `<span class="${off ? "off" : ""}"><b>${Math.round(t[k])}</b> ${l}${g ? " / " + g : ""}</span>`; }).join("");
+}
+
+/* ----- Editor de rutina ----- */
+function routineEditor() {
+  const P = sel.plan;
+  return `<div class="card row"><label class="f" style="width:200px"><span>Pasos en día de entreno</span><input inputmode="numeric" data-p="steps.train" data-num value="${esc(P.steps.train)}"></label>
+   <label class="f" style="width:200px"><span>Pasos en día de descanso</span><input inputmode="numeric" data-p="steps.rest" data-num value="${esc(P.steps.rest)}"></label>
+   <p class="muted" style="font-size:13px;flex:1">Dejá el nombre del día vacío si es descanso. Si escribís un ejercicio que está en <b>Videos de ejercicios</b>, se pone solo su video.</p></div>
+  <div class="daygrid">${WEEK.map(k => { const d = P.days[k]; return `<div class="meal"><div class="mh"><b style="width:90px">${WDN[k]}</b><input class="name" data-p="days.${k}.n" value="${esc(d.n)}" placeholder="Descanso"></div>
+   <div style="padding:8px 12px 0"><input data-p="days.${k}.note" value="${esc(d.note || "")}" placeholder="Nota del día (opcional), ej: entrada en calor 10 min"></div>
+   <table><tr><th>Ejercicio</th><th>Series</th><th>Video (YouTube)</th><th></th></tr>
+   ${d.ex.map((e, j) => { const p = `days.${k}.ex.${j}`, v = ytId(e.video); return `<tr><td><input list="dlEx" data-p="${p}.n" data-lib="ex" value="${esc(e.n)}" placeholder="Ejercicio"><input data-p="${p}.tip" value="${esc(e.tip || "")}" placeholder="Indicación (opcional)" style="margin-top:4px;font-size:13px"></td>
+    <td><input data-p="${p}.s" value="${esc(e.s || "")}" placeholder="3 × 8-10 @8" style="width:120px"></td>
+    <td><div class="row" style="flex-wrap:nowrap;gap:6px">${v ? `<button class="yt" data-video="${esc(e.video)}" data-title="${esc(e.n)}" style="background:url(${ytThumb(v)}) center/cover" aria-label="Ver video"></button>` : ""}<input data-p="${p}.video" value="${esc(e.video || "")}" placeholder="https://youtube.com/shorts/…"></div></td>
+    <td class="row" style="flex-wrap:nowrap;gap:2px"><button class="btn ghost sm" data-move="${p}" data-dir="-1" aria-label="Subir">↑</button><button class="btn ghost sm" data-del="${p}" aria-label="Borrar">✕</button></td></tr>`; }).join("")}</table>
+   <div style="padding:8px 12px"><button class="btn sec sm" data-addex="${k}">+ Ejercicio</button></div></div>`; }).join("")}</div>`;
+}
+
+/* ----- Rutas dentro del plan ----- */
+function getP(path) { return path.split(".").reduce((o, k) => o?.[k], sel.plan); }
+function setP(path, v) { const ks = path.split("."), last = ks.pop(); const o = ks.reduce((o, k) => o[k], sel.plan); o[last] = v; }
+function parentOf(path) { const ks = path.split("."), i = +ks.pop(); return { arr: ks.reduce((o, k) => o[k], sel.plan), i }; }
+
+async function savePlan() {
+  const b = $("savePlan"); b.disabled = true;
+  const plan = clone(sel.plan);
+  // limpiar filas vacías
+  plan.meals = plan.meals.filter(m => m.n || m.items.length).map(m => ({ ...m, items: m.items.filter(it => it.n).map(it => ({ ...it, alts: (it.alts || []).filter(a => a.n) })) }));
+  for (const k of WEEK) plan.days[k].ex = plan.days[k].ex.filter(e => e.n);
+  let error;
+  if (sel.kind === "client") { ({ error } = await sb.from("profiles").update({ plan }).eq("id", sel.id)); if (!error) clients.find(x => x.id === sel.id).plan = plan; }
+  else { ({ error } = await sb.from("templates").update({ plan, updated_at: new Date().toISOString() }).eq("id", sel.id)); if (!error) templates.find(x => x.id === sel.id).plan = plan; }
+  b.disabled = false;
+  if (fail(error, "guardar")) return;
+  dirty = false; sel.plan = normPlan(plan); renderTab();
+  toast(sel.kind === "client" ? "Guardado. El cliente lo ve la próxima vez que abra la app." : "Plantilla guardada.");
+}
+
+/* ---------- Check-ins ---------- */
+const QL = { dieta: "Dieta", entreno: "Entreno", energia: "Energía", sueno: "Sueño", hambre: "Hambre", estres: "Estrés" };
+function ciCard(c) {
+  const cl = clients.find(x => x.id === c.client_id) || {}, a = c.answers || {};
+  const prev = cis.find(x => x.client_id === c.client_id && new Date(x.created_at) < new Date(c.created_at) && x.weight != null);
+  const dw = prev && c.weight != null ? (c.weight - prev.weight) : null;
+  const wa = waLink(cl.phone, `Hola ${(cl.name || "").split(" ")[0]}! Ya te respondí el check-in en la app 💪`);
+  return `<div class="card ci" id="ci${c.id}"><div>
+   <div class="row" style="justify-content:space-between"><div><h3>${esc(cl.name || cl.email || "Cliente")}</h3><span class="muted" style="font-size:13px">${fmtDate(c.created_at)}</span></div>
+    ${c.seen ? `<span class="pill ok">Visto</span>` : `<span class="pill acc">Nuevo</span>`}</div>
+   <p style="margin:8px 0"><b style="font:700 22px Outfit">${c.weight ?? "—"} kg</b> ${dw != null ? `<span class="pill ${dw <= 0 ? "ok" : "warn"}">${dw > 0 ? "+" : ""}${dw.toFixed(1)} kg</span>` : ""} ${c.waist ? ` · cintura ${c.waist} cm` : ""}</p>
+   <div class="qa">${Object.entries(QL).filter(([k]) => a[k]).map(([k, l]) => `<span>${l}: <b>${a[k]}/5</b></span>`).join("")}</div>
+   ${[["bien", "Salió bien"], ["costo", "Le costó"], ["mas", "Además"]].filter(([k]) => a[k]).map(([k, l]) => `<div class="txtans"><b>${l}:</b> ${esc(a[k])}</div>`).join("")}
+   ${c.photos?.length ? `<div class="photos" style="margin-top:10px" data-photos="${c.id}">${c.photos.map(() => `<img alt="Foto del check-in">`).join("")}</div>` : ""}
+  </div><div>
+   <label class="f"><span>Tu respuesta (la ve en la app)</span><textarea rows="6" id="rep${c.id}">${esc(c.coach_reply || "")}</textarea></label>
+   <div class="row" style="margin-top:8px"><button class="btn sm" data-reply="${c.id}">${c.coach_reply ? "Actualizar respuesta" : "Responder"}</button>
+    ${!c.seen ? `<button class="btn sec sm" data-seen="${c.id}">Marcar visto</button>` : ""}
+    ${wa ? `<a class="btn ghost sm" href="${esc(wa)}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ""}
+    ${view === "checkins" ? `<button class="btn ghost sm" data-open="${c.client_id}">Ver ficha</button>` : ""}</div>
+  </div></div>`;
+}
+let ciFilter = "nuevos";
+function vCheckins() {
+  const list = ciFilter === "nuevos" ? cis.filter(c => !c.seen || !c.coach_reply) : cis;
+  $("main").innerHTML = `<div class="top"><h1>Check-ins</h1><div class="tabs" style="margin:0">
+   <button data-cif="nuevos" aria-selected="${ciFilter === "nuevos"}">Sin responder (${cis.filter(c => !c.seen || !c.coach_reply).length})</button>
+   <button data-cif="todos" aria-selected="${ciFilter === "todos"}">Todos</button></div></div>
+   ${list.map(ciCard).join("") || `<div class="card empty">No hay check-ins pendientes. 🎉</div>`}`;
+  loadPhotos();
+}
+async function loadPhotos() {
+  const boxes = document.querySelectorAll("[data-photos]"); if (!boxes.length) return;
+  const all = []; boxes.forEach(b => { const c = cis.find(x => x.id === +b.dataset.photos); if (c) all.push(...c.photos); });
+  const { data } = await sb.storage.from("checkins").createSignedUrls(all, 3600);
+  const map = Object.fromEntries((data || []).map(d => [d.path, d.signedUrl]));
+  boxes.forEach(b => { const c = cis.find(x => x.id === +b.dataset.photos); b.querySelectorAll("img").forEach((im, i) => { const u = map[c.photos[i]]; if (u) { im.src = u; im.dataset.zoom = u; } }); });
+}
+async function reply(id, seenOnly) {
+  const upd = seenOnly ? { seen: true } : { coach_reply: $("rep" + id).value.trim() || null, seen: true, replied_at: new Date().toISOString() };
+  const { error } = await sb.from("checkins").update(upd).eq("id", id);
+  if (fail(error, "guardar")) return;
+  Object.assign(cis.find(c => c.id === id), upd);
+  toast(seenOnly ? "Marcado como visto" : "Respuesta enviada. La ve en su app.");
+  $("bCi").textContent = cis.filter(x => !x.seen).length; $("bCi").hidden = !cis.some(x => !x.seen);
+  if (sel) renderTab(); else vCheckins();
+}
+function progressView(cid) {
+  const asc = cis.filter(c => c.client_id === cid).reverse();
+  const lab = c => { const d = new Date(c.created_at); return d.getDate() + " " + MN[d.getMonth()].slice(0, 3); };
+  const a28 = adherence(cid, 28);
+  return `<div class="card"><h3>Cumplimiento</h3><div class="row" style="margin:8px 0 4px;gap:24px"><span><b style="font:700 22px Outfit">${avg(a28.slice(-7))}%</b> <span class="muted">últimos 7 días</span></span><span><b style="font:700 22px Outfit">${avg(a28)}%</b> <span class="muted">últimas 4 semanas</span></span></div>
+   <div class="bars" style="height:40px">${a28.map(x => `<i class="${x ? "on" : ""}" style="height:${Math.max(3, x * 40)}px;width:14px"></i>`).join("")}</div></div>
+  <div class="card"><h3>Peso</h3>${lineChart(asc.filter(c => c.weight != null).map(c => ({ y: +c.weight, label: lab(c) })), { unit: "kg" })}</div>
+  <div class="card"><h3>Cintura</h3>${lineChart(asc.filter(c => c.waist != null).map(c => ({ y: +c.waist, label: lab(c) })), { unit: "cm" })}</div>`;
+}
+
+/* ---------- Bibliotecas (ejercicios, alimentos, escuela) ---------- */
+const LIBS = {
+  ejercicios: { table: "exercises", title: "Videos de ejercicios", get: () => exercises, set: v => exercises = v, order: "name",
+    help: "Cargá cada ejercicio una sola vez con su video de YouTube (sirven los Shorts). Después, al armar una rutina, el video se pone solo.",
+    cols: [["name", "Ejercicio", "Ej: Sentadilla high bar"], ["video_url", "Link de YouTube", "https://youtube.com/shorts/…"], ["tips", "Indicación", "Opcional"]] },
+  alimentos: { table: "foods", title: "Alimentos", get: () => foods, set: v => foods = v, order: "name",
+    help: "Tu lista de alimentos con macros y foto. Al armar una dieta, escribís el nombre y se completa todo solo.",
+    cols: [["name", "Alimento", "Ej: Pollo"], ["qty", "Cantidad", "150 g crudo"], ["p", "Prot", "", 1], ["c", "Carbs", "", 1], ["g", "Grasa", "", 1], ["k", "kcal", "", 1], ["photo_url", "Foto", "", 0, 1]] },
+  escuela: { table: "lessons", title: "Escuela", get: () => lessons, set: v => lessons = v, order: "position",
+    help: "Las clases para que aprendan a independizarse. Las de \"$800\" solo las ven los clientes de ese plan.",
+    cols: [["position", "N°", "1", 1], ["title", "Título", "Ej: Cómo armar tu plato"], ["video_url", "Link de YouTube", "https://youtube.com/watch?v=…"], ["body", "Texto (opcional)", "Resumen o tarea"], ["tier", "Plan", "", 0, 0, ["800", "500"]]] }
+};
+function vLib(name) {
+  const L = LIBS[name], rows = L.get();
+  const cell = (r, [k, , ph, isNum, isPhoto, opts], i) => isPhoto ? `<td>${photoCell(`lib.${i}.${k}`, r[k])}</td>`
+    : opts ? `<td><select data-lib-f="${k}" data-i="${i}" style="width:90px">${opts.map(o => `<option value="${o}" ${String(r[k] ?? opts[0]) === o ? "selected" : ""}>${o === "500" ? "Todos" : "$" + o}</option>`).join("")}</select></td>`
+    : `<td><input data-lib-f="${k}" data-i="${i}" ${isNum ? `class="n" inputmode="decimal"` : ""} value="${esc(r[k] ?? "")}" placeholder="${esc(ph)}"></td>`;
+  $("main").innerHTML = `<div class="top"><h1>${L.title}</h1><button class="btn" data-libadd="${name}">+ Agregar</button></div>
+  <p class="muted" style="margin-top:-8px">${L.help}</p>
+  <div class="card">${rows.length ? `<table><tr>${name === "ejercicios" || name === "escuela" ? "<th></th>" : ""}${L.cols.map(c => `<th>${c[1]}</th>`).join("")}<th></th></tr>
+   ${rows.map((r, i) => `<tr data-row="${i}">${name === "ejercicios" || name === "escuela" ? `<td>${ytId(r.video_url) ? `<button class="yt" data-video="${esc(r.video_url)}" data-title="${esc(r.name || r.title)}" style="background:url(${ytThumb(ytId(r.video_url))}) center/cover" aria-label="Ver video"></button>` : ""}</td>` : ""}
+    ${L.cols.map(c => cell(r, c, i)).join("")}<td class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" data-libsave="${name}" data-i="${i}">Guardar</button><button class="btn danger sm" data-libdel="${name}" data-i="${i}" aria-label="Borrar">✕</button></td></tr>`).join("")}</table>`
+    : `<div class="empty">Todavía no cargaste nada. Tocá <b>+ Agregar</b>.</div>`}</div>`;
+}
+const vEjercicios = () => vLib("ejercicios"), vAlimentos = () => vLib("alimentos"), vEscuela = () => vLib("escuela");
+async function libSave(name, i) {
+  const L = LIBS[name], r = L.get()[i], tr = document.querySelector(`tr[data-row="${i}"]`), row = {};
+  for (const [k, , , isNum, isPhoto] of L.cols) { if (isPhoto) { row[k] = r[k] || null; continue; } const el = tr.querySelector(`[data-lib-f="${k}"]`); row[k] = isNum ? num(el.value) : el.value.trim() || null; }
+  const nameKey = L.cols[name === "escuela" ? 1 : 0][0];
+  if (!row[nameKey]) { toast("Completá el nombre."); return; }
+  const q = r.id ? sb.from(L.table).update(row).eq("id", r.id) : sb.from(L.table).insert(row);
+  const { data, error } = await q.select().single();
+  if (fail(error, "guardar")) return;
+  L.get()[i] = data; toast("Guardado");
+  if (name !== "escuela") await loadAll();
+  vLib(name);
+}
+async function libDel(name, i) {
+  const L = LIBS[name], r = L.get()[i];
+  if (r.id) { if (!confirm("¿Borrar \"" + (r.name || r.title) + "\"?")) return; const { error } = await sb.from(L.table).delete().eq("id", r.id); if (fail(error, "borrar")) return; }
+  L.get().splice(i, 1); vLib(name);
+}
+
+/* ---------- Plantillas ---------- */
+function vPlantillas() {
+  $("main").innerHTML = `<div class="top"><h1>Plantillas</h1><button class="btn" id="newTpl">+ Nueva plantilla</button></div>
+  <p class="muted" style="margin-top:-8px">Armá un plan una vez (por ejemplo "Definición 2.000 kcal, 4 días") y cargalo a cada cliente nuevo con un clic. Después lo ajustás.</p>
+  <div class="card">${templates.length ? `<table><tr><th>Nombre</th><th>Comidas</th><th>Días de entreno</th><th></th></tr>
+   ${templates.map(t => `<tr class="click" data-tpl="${t.id}"><td><b>${esc(t.name)}</b></td><td>${(t.plan.meals || []).length}</td><td>${WEEK.filter(k => t.plan.days?.[k]?.n).length}</td>
+    <td style="text-align:right"><button class="btn danger sm" data-deltpl="${t.id}">Borrar</button></td></tr>`).join("")}</table>` : `<div class="empty">Todavía no hay plantillas.</div>`}</div>`;
+}
+function openTemplate(id) {
+  const t = templates.find(x => x.id === id); if (!t) { vPlantillas(); return; }
+  view = "plantillas"; document.querySelectorAll("aside [data-view]").forEach(b => b.setAttribute("aria-current", b.dataset.view === "plantillas"));
+  sel = { kind: "template", id, plan: normPlan(t.plan), tab: sel?.tab === "rutina" ? "rutina" : "dieta" };
+  $("main").innerHTML = `<div class="top"><div><button class="btn ghost" data-go="plantillas">← Plantillas</button><h1>${esc(t.name)}</h1></div></div>
+  <div class="tabs" role="tablist">${[["dieta", "Dieta"], ["rutina", "Rutina"]].map(([k, l]) => `<button role="tab" data-ctab="${k}" aria-selected="${sel.tab === k}">${l}</button>`).join("")}</div><div id="ctab"></div>`;
+  renderTab();
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button,[data-open],[data-tpl],img[data-zoom]"); if (!t) return;
+  const d = t.dataset;
+  if (d.zoom) { let z = $("zm"); if (!z) { z = document.createElement("dialog"); z.id = "zm"; z.onclick = () => z.close(); document.body.appendChild(z); } z.innerHTML = `<div class="vbox zoom"><img src="${esc(d.zoom)}" alt=""></div>`; z.showModal(); return; }
+  if (d.video) { openVideo(d.video, d.title); return; }
+  if (d.view) { go(d.view); return; }
+  if (d.go) { go(d.go); return; }
+  if (d.deltpl) { e.stopPropagation(); if (!confirm("¿Borrar la plantilla?")) return; const { error } = await sb.from("templates").delete().eq("id", +d.deltpl); if (fail(error, "borrar")) return; templates = templates.filter(x => x.id !== +d.deltpl); vPlantillas(); return; }
+  if (d.delclient) { e.stopPropagation(); if (!confirm("¿Borrar este registro? (no borra su usuario, solo lo saca de la lista; si vuelve a entrar aparece de nuevo)")) return; const { error } = await sb.from("profiles").delete().eq("id", d.delclient); if (fail(error, "borrar")) return; clients = clients.filter(x => x.id !== d.delclient); vClientes(); return; }
+  if (d.open) { go("cliente/" + d.open); return; }
+  if (d.tpl) { go("plantilla/" + d.tpl); return; }
+  if (d.cif) { ciFilter = d.cif; vCheckins(); return; }
+  if (d.reply) { reply(+d.reply, false); return; }
+  if (d.seen) { reply(+d.seen, true); return; }
+  if (d.libadd) { const L = LIBS[d.libadd]; L.get().unshift(d.libadd === "escuela" ? { position: lessons.length + 1, tier: "800" } : {}); vLib(d.libadd); document.querySelector('tr[data-row="0"] input')?.focus(); return; }
+  if (d.libsave) { libSave(d.libsave, +d.i); return; }
+  if (d.libdel) { libDel(d.libdel, +d.i); return; }
+  if (t.id === "newTpl") { const n = prompt("Nombre de la plantilla:"); if (!n) return; const { data, error } = await sb.from("templates").insert({ name: n, plan: {} }).select().single(); if (fail(error, "crear")) return; templates.push(data); go("plantilla/" + data.id); return; }
+  if (!sel) return;
+  if (d.ctab) { sel.tab = d.ctab; document.querySelectorAll("[data-ctab]").forEach(b => b.setAttribute("aria-selected", b.dataset.ctab === sel.tab)); renderTab(); return; }
+  if (t.id === "savePlan") { savePlan(); return; }
+  if (t.id === "saveInfo") {
+    const upd = { active: $("cActive").value === "1", tier: $("cTier").value, coach_notes: $("cNotes").value.trim() || null };
+    const c = clients.find(x => x.id === sel.id), wasActive = c.active;
+    if (upd.active && !wasActive && !(sel.plan.meals.some(m => m.items.some(i => i.n)) || WEEK.some(k => sel.plan.days[k].n)) && !confirm("Todavía no tiene dieta ni rutina guardadas. ¿Activarlo igual?")) return;
+    const { error } = await sb.from("profiles").update(upd).eq("id", sel.id); if (fail(error, "guardar")) return;
+    Object.assign(c, upd); await loadAll(); toast(upd.active && !wasActive ? "¡Activado! Avisale por WhatsApp que ya puede entrar." : "Datos guardados"); renderClient(); return;
+  }
+  if (t.id === "saveAsTpl") { const n = prompt("Nombre de la plantilla:"); if (!n) return; const { data, error } = await sb.from("templates").insert({ name: n, plan: clone(sel.plan) }).select().single(); if (fail(error, "guardar")) return; templates.push(data); toast("Plantilla guardada"); renderTab(); return; }
+  if (d.addmeal != null) { sel.plan.meals.push({ n: "Comida " + (sel.plan.meals.length + 1), items: [] }); markDirty(); renderTab(); return; }
+  if (d.additem) { sel.plan.meals[+d.additem].items.push({ id: uid(), n: "", q: "", alts: [] }); markDirty(); renderTab(); return; }
+  if (d.addalt) { getP(d.addalt).alts.push({ n: "", q: "" }); markDirty(); renderTab(); return; }
+  if (d.addex) { sel.plan.days[d.addex].ex.push({ id: uid(), n: "", s: "", video: "" }); markDirty(); renderTab(); return; }
+  if (d.del) { const { arr, i } = parentOf(d.del); const x = arr[i]; if ((x.items?.length || 0) > 0 && !confirm("¿Borrar la comida entera?")) return; arr.splice(i, 1); markDirty(); renderTab(); return; }
+  if (d.move) { const { arr, i } = parentOf(d.move), j = i + +d.dir; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; markDirty(); renderTab(); return; }
+});
+document.addEventListener("input", e => {
+  const lf = e.target.dataset?.libF; if (lf && LIBS[view]) { LIBS[view].get()[+e.target.dataset.i][lf] = e.target.value; return; }
+  const p = e.target.dataset?.p; if (!p || !sel) return;
+  setP(p, e.target.dataset.num != null ? (e.target.value === "" ? "" : num(e.target.value)) : e.target.value);
+  markDirty(); updTotals();
+});
+document.addEventListener("change", async e => {
+  const el = e.target, d = el.dataset;
+  if (d.libF && LIBS[view]) { LIBS[view].get()[+d.i][d.libF] = el.value; return; }
+  if (el.id === "tplSel" && el.value) {
+    const t = templates.find(x => x.id === +el.value); el.value = "";
+    if (!t || !confirm(`¿Reemplazar la dieta y la rutina por la plantilla "${t.name}"? (todavía no se guarda)`)) return;
+    const msg = sel.plan.msg; sel.plan = normPlan(t.plan); if (msg) sel.plan.msg = msg;
+    for (const m of sel.plan.meals) for (const it of m.items) it.id = uid();
+    for (const k of WEEK) for (const x of sel.plan.days[k].ex) x.id = uid();
+    markDirty(); renderTab(); toast("Plantilla cargada. Ajustá y guardá."); return;
+  }
+  // autocompletar desde las bibliotecas
+  if (d.lib === "food" && sel) { const f = foods.find(x => (x.name || "").toLowerCase() === el.value.trim().toLowerCase()); if (f) { const base = d.p.replace(/\.n$/, ""); const it = getP(base); Object.assign(it, { n: f.name, q: f.qty || it.q, p: num(f.p), c: num(f.c), g: num(f.g), k: num(f.k) }); if (f.photo_url) it.photo = f.photo_url; markDirty(); renderTab(); } return; }
+  if (d.lib === "ex" && sel) { const x = exercises.find(y => (y.name || "").toLowerCase() === el.value.trim().toLowerCase()); if (x) { const base = d.p.replace(/\.n$/, ""); const it = getP(base); it.n = x.name; if (x.video_url) it.video = x.video_url; if (x.tips && !it.tip) it.tip = x.tips; markDirty(); renderTab(); } return; }
+  if (d.p && d.p.endsWith(".video") && sel) { renderTab(); return; }
+  // subir foto de alimento
+  if (d.upload && el.files[0]) {
+    try {
+      const blob = await shrinkImage(el.files[0], 800, .82), path = `foods/${Date.now()}-${uid()}.jpg`;
+      const { error } = await sb.storage.from("media").upload(path, blob, { contentType: "image/jpeg" });
+      if (error) throw error;
+      const url = sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+      if (d.upload.startsWith("lib.")) { const [, i, k] = d.upload.split("."); LIBS[view].get()[+i][k] = url; vLib(view); toast("Foto subida. Tocá Guardar en esa fila."); }
+      else { setP(d.upload, url); markDirty(); renderTab(); }
+    } catch (err) { toast("No se pudo subir la foto: " + (err.message || err)); }
+  }
+});
+
+boot();
+</script>
+</body>
+</html>

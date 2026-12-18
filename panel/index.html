@@ -236,7 +236,9 @@ function vClientes() {
 /* ---------- Ficha del cliente ---------- */
 function intakeCard(c) {
   const i = c.intake;
-  if (!i) return c.onboarded === false ? `<div class="card"><b>Todavía no completó el formulario.</b> <span class="muted">Cuando entre a la app le aparece para completarlo, y se le arma el plan solo.</span></div>` : "";
+  if (!i) return c.onboarded === false ? `<div class="card"><b>Todavía no completó el formulario.</b> <span class="muted">Cuando entre a la app le aparece para completarlo, y se le arma el plan solo.</span></div>`
+    : c.onboarded === true ? `<div class="card row"><span><b>No hizo el formulario</b> <span class="muted">(su plan lo armaste vos).</span></span><button class="btn sec sm" id="redoForm">Pedirle que complete el formulario</button></div>`
+    : `<div class="card"><b>Falta correr la actualización 2 en Supabase</b> <span class="muted">(el archivo 02-generador.sql). Sin eso no aparece el formulario.</span></div>`;
   const t = calcTargets(i), L = (o, k) => (o[k]?.n || o[k] || k || "—");
   const list = (a, o) => (a || []).map(k => L(o, k)).join(", ") || "—";
   return `<details class="card" ${c.onboarded === false ? "" : "open"}><summary style="cursor:pointer"><b>Formulario del cliente</b> <span class="muted" style="font-size:13px">${i.fecha ? "· " + fmtDate(i.fecha) : ""}</span></summary>

@@ -1,1 +1,1 @@
-{"name":"Mi día","short_name":"Mi día","start_url":"./","display":"standalone","background_color":"#111111","theme_color":"#111111","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Mi día","short_name":"Mi día","start_url":"./","display":"standalone","background_color":"#111111","theme_color":"#111111","icons":[{"src":"icon.png?v=2","sizes":"512x512","type":"image/png"}]}

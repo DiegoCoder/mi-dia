@@ -1,0 +1,190 @@
+# nombre	categoria	kcal	p	c	g	unidad	g_unidad	tags
+Pechuga de pollo cruda	Carnes	120	23	0	2.6	1 pechuga	200	pollo
+Muslo de pollo sin piel crudo	Carnes	135	19	0	6	1 muslo	110	pollo
+Pollo cocido (pechuga)	Carnes	165	31	0	3.6			pollo
+Carne picada magra 5 estrellas (lean mince) cruda	Carnes	176	20	0	10			carne
+Carne picada común (regular mince) cruda	Carnes	254	17	0	20			carne
+Lomo (eye fillet) crudo	Carnes	143	21	0	6			carne
+Bife magro (rump) crudo	Carnes	130	22	0	4.5			carne
+Bife de cadera (sirloin) crudo	Carnes	150	21	0	7			carne
+Bife ancho (scotch fillet) crudo	Carnes	200	20	0	13			carne
+Carne para wok (stir fry beef) cruda	Carnes	120	22	0	3			carne
+Asado de tira (short ribs) crudo	Carnes	240	18	0	18			carne
+Hígado vacuno crudo	Carnes	135	20	4	3.6			carne
+Lomo de cerdo crudo	Carnes	143	21	0	6			cerdo
+Bondiola de cerdo (pork shoulder) cruda	Carnes	220	17	0	17			cerdo
+Jamón cocido natural	Fiambres	110	17	1.5	4	1 feta	20	cerdo
+Pechuga de pavo en fetas	Fiambres	100	19	2	1.5	1 feta	20	pollo
+Jamón crudo	Fiambres	250	27	0	16	1 feta	15	cerdo
+Salmón rosado crudo	Pescados	208	20	0	13			pescado
+Merluza (hake/hoki) cruda	Pescados	80	17	0	1			pescado
+Atún al natural (lata, escurrido)	Pescados	116	26	0	1	1 lata	120	pescado
+Atún en aceite (lata, escurrido)	Pescados	198	29	0	8	1 lata	120	pescado
+Caballa en lata	Pescados	180	20	0	11	1 lata	125	pescado
+Sardinas en lata	Pescados	208	25	0	11	1 lata	90	pescado
+Langostinos crudos	Pescados	85	20	0	0.5			marisco
+Tilapia cruda	Pescados	96	20	0	1.7			pescado
+Huevo entero	Huevos	143	12.6	0.7	9.5	1 huevo	50	huevo
+Clara de huevo	Huevos	52	11	0.7	0.2	1 clara	33	huevo
+Leche descremada	Lácteos	35	3.4	5	0.1	1 taza	250	lacteo
+Leche entera	Lácteos	61	3.2	4.8	3.3	1 taza	250	lacteo
+Leche descremada sin lactosa	Lácteos	35	3.4	5	0.1	1 taza	250	
+Yogur natural descremado	Lácteos	45	4.5	6	0.1	1 pote	190	lacteo
+Yogur griego natural	Lácteos	97	9	4	5	1 pote	150	lacteo
+Yogur alto en proteína (YoPro / Chobani Fit)	Lácteos	60	9	5	0.2	1 pote	170	lacteo
+Queso crema light (Philadelphia light)	Lácteos	105	12	4	4.5	1 cda	20	lacteo
+Ricota descremada	Lácteos	110	11	5	5	1 cda	30	lacteo
+Queso cottage	Lácteos	98	11	3.4	4.3	1 cda	30	lacteo
+Queso light en fetas (light tasty)	Lácteos	240	22	1	16	1 feta	20	lacteo
+Queso cheddar (tasty)	Lácteos	300	20	1	24	1 feta	20	lacteo
+Mozzarella	Lácteos	280	22	2	20	1 feta	20	lacteo
+Queso parmesano rallado	Lácteos	392	33	3	27	1 cda	8	lacteo
+Queso feta	Lácteos	330	25	1	25	1 feta	20	lacteo
+Proteína whey (polvo)	Suplementos	380	78	7	5	1 scoop	30	lacteo
+Proteína vegetal (polvo)	Suplementos	370	75	8	5	1 scoop	30	soja
+Arroz blanco crudo	Cereales	360	7	79	0.6	1 taza	185	
+Arroz integral crudo	Cereales	355	7.5	76	2.7	1 taza	185	
+Arroz yamaní crudo	Cereales	355	7.5	75	2.8			
+Arroz blanco cocido	Cereales	130	2.7	28	0.3			
+Fideos secos	Cereales	360	12.5	73	1.5			gluten
+Fideos integrales secos	Cereales	350	13.5	68	2.5			gluten
+Fideos de arroz secos	Cereales	364	6	80	0.6			
+Avena arrollada	Cereales	380	13	60	7	1 cda	10	gluten
+Quinoa cruda	Cereales	368	14	64	6			
+Polenta (sémola de maíz) cruda	Cereales	365	8	78	1.5			
+Cuscús crudo	Cereales	376	13	77	0.6			gluten
+Pan blanco (roll)	Panes	270	9	55	1.5	1 mignon	40	gluten
+Pan integral de molde	Panes	250	10	43	3.5	1 rebanada	28	gluten
+Pan lactal blanco	Panes	265	8	50	3.5	1 rebanada	25	gluten
+Pan pita	Panes	275	9	55	1.2	1 pan	60	gluten
+Tortilla de trigo (wrap)	Panes	300	8	50	7.5	1 tortilla	40	gluten
+Tortilla de maíz	Panes	218	5.7	45	2.9	1 tortilla	30	
+Galletas de arroz	Panes	387	8	81	3	1 galleta	9	
+Pan sin gluten	Panes	260	3	50	5	1 rebanada	30	
+Masa filo	Panes	300	7	53	6	1 hoja	20	gluten
+Granola sin azúcar	Cereales	450	11	60	17	1 cda	10	gluten,frutos_secos
+Copos de maíz sin azúcar	Cereales	370	7	84	0.9			
+Papa cruda	Verduras	77	2	17	0.1	1 papa mediana	170	
+Batata cruda	Verduras	86	1.6	20	0.1	1 batata mediana	200	
+Choclo en granos	Verduras	86	3.3	19	1.4	1 taza	150	
+Calabaza (pumpkin) cruda	Verduras	26	1	6.5	0.1			
+Zapallo butternut crudo	Verduras	45	1	11.7	0.1			
+Zapallito	Verduras	17	1.2	3.1	0.3			
+Zucchini	Verduras	17	1.2	3.1	0.3	1 unidad	200	
+Berenjena	Verduras	25	1	6	0.2	1 unidad	250	
+Brócoli	Verduras	34	2.8	7	0.4			
+Coliflor	Verduras	25	1.9	5	0.3			
+Espinaca	Verduras	23	2.9	3.6	0.4			
+Acelga	Verduras	19	1.8	3.7	0.2			
+Lechuga	Verduras	15	1.4	2.9	0.2			
+Rúcula	Verduras	25	2.6	3.7	0.7			
+Tomate	Verduras	18	0.9	3.9	0.2	1 tomate	150	
+Tomate cherry	Verduras	18	0.9	3.9	0.2	1 cherry	15	
+Tomate triturado	Verduras	32	1.6	7	0.3			
+Cebolla	Verduras	40	1.1	9.3	0.1	1 cebolla	150	
+Cebolla de verdeo	Verduras	32	1.8	7.3	0.2			
+Ajo	Verduras	149	6.4	33	0.5	1 diente	5	
+Morrón rojo	Verduras	31	1	6	0.3	1 morrón	160	
+Morrón verde	Verduras	20	0.9	4.6	0.2	1 morrón	160	
+Zanahoria	Verduras	41	0.9	9.6	0.2	1 zanahoria	80	
+Remolacha	Verduras	43	1.6	9.6	0.2			
+Pepino	Verduras	15	0.7	3.6	0.1			
+Champiñones	Verduras	22	3.1	3.3	0.3			
+Repollo	Verduras	25	1.3	5.8	0.1			
+Chauchas	Verduras	31	1.8	7	0.2			
+Arvejas congeladas	Verduras	81	5.4	14	0.4			
+Palta	Verduras	160	2	8.5	14.7	1 palta	150	
+Mix de hojas verdes	Verduras	20	2	3	0.3			
+Garbanzos cocidos	Legumbres	164	8.9	27	2.6			
+Lentejas cocidas	Legumbres	116	9	20	0.4			
+Porotos negros cocidos	Legumbres	132	8.9	24	0.5			
+Porotos alubia cocidos	Legumbres	139	9.7	25	0.4			
+Tofu firme	Legumbres	144	15.5	3	8.7			soja
+Tempeh	Legumbres	192	20	7.6	10.8			soja
+Soja texturizada seca	Legumbres	330	50	30	1			soja
+Hummus	Legumbres	166	7.9	14	9.6	1 cda	15	
+Banana	Frutas	89	1.1	23	0.3	1 banana	120	
+Manzana	Frutas	52	0.3	14	0.2	1 manzana	180	
+Pera	Frutas	57	0.4	15	0.1	1 pera	180	
+Naranja	Frutas	47	0.9	12	0.1	1 naranja	180	
+Mandarina	Frutas	53	0.8	13	0.3	1 mandarina	90	
+Frutillas	Frutas	32	0.7	7.7	0.3	1 taza	150	
+Arándanos	Frutas	57	0.7	14.5	0.3	1 taza	140	
+Frutos rojos congelados	Frutas	45	0.8	10	0.3			
+Kiwi	Frutas	61	1.1	15	0.5	1 kiwi	75	
+Durazno	Frutas	39	0.9	9.5	0.3	1 durazno	150	
+Ananá	Frutas	50	0.5	13	0.1			
+Mango	Frutas	60	0.8	15	0.4			
+Uvas	Frutas	69	0.7	18	0.2			
+Sandía	Frutas	30	0.6	7.6	0.2			
+Melón	Frutas	34	0.8	8	0.2			
+Limón (jugo)	Frutas	22	0.4	7	0.2	1 limón	40	
+Dátiles	Frutas	282	2.5	75	0.4	1 dátil	8	
+Pasas de uva	Frutas	299	3.1	79	0.5	1 cda	10	
+Aceite de oliva	Grasas	884	0	0	100	1 cda	13	
+Aceite de girasol	Grasas	884	0	0	100	1 cda	13	
+Manteca	Grasas	717	0.9	0.1	81	1 cdita	5	lacteo
+Mantequilla de maní	Grasas	588	25	20	50	1 cda	16	mani
+Maní tostado sin sal	Frutos secos	585	24	21	50	1 puñado	30	mani
+Almendras	Frutos secos	579	21	22	50	1 puñado	30	frutos_secos
+Nueces	Frutos secos	654	15	14	65	1 puñado	30	frutos_secos
+Castañas de cajú	Frutos secos	553	18	30	44	1 puñado	30	frutos_secos
+Semillas de chía	Frutos secos	486	17	42	31	1 cda	10	
+Semillas de lino	Frutos secos	534	18	29	42	1 cda	10	
+Semillas de girasol	Frutos secos	584	21	20	51	1 cda	10	
+Semillas de sésamo	Frutos secos	573	18	23	50	1 cda	10	
+Aceitunas verdes	Grasas	145	1	4	15	1 aceituna	4	
+Coco rallado	Frutos secos	660	7	24	64	1 cda	6	
+Chocolate amargo 70%	Dulces	600	7.8	46	43	1 cuadradito	10	lacteo
+Cacao amargo en polvo	Dulces	228	20	58	14	1 cda	8	
+Miel	Dulces	304	0.3	82	0	1 cda	20	
+Dulce de leche	Dulces	315	7	55	7.5	1 cda	20	lacteo
+Mermelada light	Dulces	130	0.3	32	0	1 cda	20	
+Azúcar	Dulces	387	0	100	0	1 cdita	5	
+Edulcorante líquido	Dulces	0	0	0	0	gotas	1	
+Mayonesa light	Salsas	260	1	8	25	1 cda	15	huevo
+Ketchup	Salsas	112	1.7	26	0.1	1 cda	15	
+Mostaza	Salsas	66	4	6	3.3	1 cda	15	
+Salsa de soja	Salsas	53	8	5	0.6	1 cda	15	soja,gluten
+Salsa de soja sin gluten (tamari)	Salsas	60	9	6	0.1	1 cda	15	soja
+Salsa de tomate (puré)	Salsas	38	1.6	8	0.2			
+Leche de coco	Salsas	197	2	3	21			
+Caldo de verduras	Salsas	5	0.3	0.8	0.1	1 taza	250	
+Café	Bebidas	2	0.1	0	0	1 taza	200	
+Bebida de almendras sin azúcar	Bebidas	15	0.5	0.3	1.2	1 taza	250	frutos_secos
+Bebida de soja sin azúcar	Bebidas	33	3.3	0.6	1.8	1 taza	250	soja
+Especias y hierbas	Condimentos	0	0	0	0			
+Sal	Condimentos	0	0	0	0			
+Pimentón	Condimentos	282	14	54	13	1 cdita	2	
+Vinagre	Condimentos	18	0	0.04	0	1 cda	15	
+Polvo para hornear	Condimentos	53	0	28	0	1 cdita	4	
+Harina de trigo	Harinas	364	10	76	1	1 cda	10	gluten
+Harina integral	Harinas	340	13	72	2.5	1 cda	10	gluten
+Harina de arroz	Harinas	366	6	80	1.4	1 cda	10	
+Harina de almendras	Harinas	571	21	20	50	1 cda	10	frutos_secos
+Pan rallado	Harinas	395	13	72	5	1 cda	10	gluten
+Pan rallado sin gluten	Harinas	370	7	82	1.5	1 cda	10	
+Gelatina light (preparada)	Dulces	8	1.5	0.3	0	1 taza	200	
+Canguro (steak o mince) crudo	Carnes	98	22	0	1.1			carne
+Barramundi crudo	Pescados	95	19	0	2			pescado
+Pollo asado de súper sin piel	Carnes	170	27	0	7			pollo
+Carne de cordero magra cruda	Carnes	160	21	0	8.5			carne
+Weet-Bix	Cereales	358	12	67	1.4	1 bizcocho	16.7	gluten
+Arroz en sobre para microondas (cocido)	Cereales	150	3	31	1.5	1 sobre	250	
+Pan integral alto en proteína (tipo Bürgen)	Panes	260	14	33	7	1 rebanada	42	gluten
+Wrap bajo en carbohidratos	Panes	260	14	30	8	1 wrap	40	gluten
+English muffin integral	Panes	230	10	42	2.5	1 muffin	67	gluten
+Bagel	Panes	260	10	50	1.5	1 bagel	95	gluten
+Batido de proteína listo (tipo Up&Go Protein)	Suplementos	64	6.4	6.5	1.1	1 botella	350	lacteo
+Barra de proteína	Suplementos	370	30	35	12	1 barra	60	lacteo
+Queso halloumi	Lácteos	320	22	2	25	1 feta	30	lacteo
+Edamame	Legumbres	121	12	9	5			soja
+Hummus light	Legumbres	130	7	13	6	1 cda	15	
+Kale	Verduras	49	4.3	9	0.9			
+Ensalada coleslaw (sin aderezo)	Verduras	25	1.3	5.5	0.1			
+Salsa sweet chilli	Salsas	200	0.5	48	0.5	1 cda	15	
+Salsa teriyaki	Salsas	89	6	16	0	1 cda	15	soja,gluten
+Salsa pesto	Salsas	440	5	6	44	1 cda	15	lacteo,frutos_secos
+Salsa barbacoa	Salsas	172	1	40	0.6	1 cda	15	
+Mantequilla de almendras	Grasas	614	21	19	55	1 cda	16	frutos_secos
+Carne picada de pollo cruda	Carnes	143	17.4	0	8.1			pollo

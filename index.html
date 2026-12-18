@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <title>Mi día: comidas y entreno</title>
-<meta name="claude:search" content="Checklist diario de un plan de comidas y entrenamiento. Cada día se tachan los ingredientes de cada comida con un toque o deslizando, y se ve cuánto falta en proteína, carbohidratos, grasas y calorías. Abajo se anotan los pasos, los abdominales y el entreno de fuerza del día. Fondo oscuro con acento naranja, pensado para el celular.">
+<meta name="claude:search" content="Checklist diario de un plan de comidas y entrenamiento. Cada día se tachan los ingredientes de cada comida con un toque o deslizando, y se ve cuánto falta en proteína, carbohidratos, grasas y calorías. Abajo se anotan los pasos, los abdominales y la rutina de fuerza que toca según el día de la semana. Fondo oscuro con acento naranja, pensado para el celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -142,12 +142,19 @@ const MEALS = [
  ]}
 ];
 const GOAL = {p:164,c:251,g:60,k:2200};
-const FUERZA = {
- A:["Sentadilla goblet o prensa","Press de banca con mancuernas","Remo con mancuerna a una mano","Zancadas caminando","Elevaciones laterales","Plancha, 3 × 30 a 45 s"],
- B:["Peso muerto rumano con mancuernas","Press militar con mancuernas","Jalón al pecho o dominadas asistidas","Hip thrust","Flexiones","Plancha lateral, 3 × 20 a 30 s por lado"],
- Casa:["Sentadilla búlgara, 10 por pierna","Flexiones con buena técnica","Remo con mochila, 12","Puente de glúteo en el sillón, 15","Plancha, 30 s"]
+// Rutina de fuerza por día de la semana (0 = domingo)
+const RUTINA = {
+ dom:{n:"Pecho y bíceps",ex:[["Press banca inclinado","4 × 8-10 @8"],["Press en máquina","3 × 8-10 @8"],["Curl de bíceps con barra o mancuernas","3 × 6-8 @9"],["Curl predicador martillo","3 × 8-10 @8"],["Cruces en polea o peck fly (2 s excéntrica + pausa)","4 × 8-12"]]},
+ lun:{n:"Espalda y tríceps",ex:[["Jalón al pecho","3 × 8-10 @9"],["Remo gironda","6 × 8-10 @8"],["Extensión de tríceps en polea a 90° (2 s excéntrica)","3 × 8-10 @9"],["Extensión de codo unilateral en banco inclinado o katana (2 s excéntrica)","3 × 8-10 @9"],["Elevaciones laterales en polea","6 × 8-12 @8"],["Posterior en peck","3 × 8-10 @9"]]},
+ mar:{n:"Cuádriceps, isquios y hombro",ex:[["Sentadilla high bar","1 × 6-8 @8 + 2 × 8-10 @8"],["Hacka","4 × 6-8 @9"],["RDL","3 × 8-12 @8"],["Curl femoral","3 × 10-12 @9"],["Extensión de cuádriceps","3 × 10-15 @9"],["Aductores","3 × 12-15"],["Crunch en polea","3 × 10-15"],["Ruedita","3 × 8-15"],["Plancha","2 × 60 s"]]},
+ jue:{n:"Pecho, espalda, bíceps y hombro",ex:[["Press banca inclinado","3 × 8-10 @8"],["Jalón al pecho","3 × 8-10 @9"],["Cruces en polea o peck fly (2 s excéntrica + pausa)","3 × 8-10 @8"],["Remo gironda","3 × 8-10 @8"],["Curl de bíceps con barra o mancuernas","3 × 6-8 @9"],["Elevaciones laterales en polea","6 × 8-12 @8"]]},
+ vie:{n:"Piernas",ex:[["RDL","4 × 6-8 @9"],["Prensa","3 × 8-12 @8"],["Extensión de cuádriceps","3 × 10-12"],["Curl femoral","3 × 10-15"],["Gemelos","3 × 12-20"]]}
 };
-const ABS = ["Crunch, 3 × 15","Elevación de piernas, 3 × 12","Plancha, 3 × 40 s"];
+const WD=["dom","lun","mar","mie","jue","vie","sab"];
+const ABS = [["Rueda abdominal con parada (2 s excéntrica)","4 × 8-10"],["Elevación de piernas con isométrico de 2 s","4 × 8"],["Plancha completa","1 min (con peso 30 s)"],["Crunch en máquina o con soga en polea alta","4 × 8 + drop set"]];
+const dayKey = k=>WD[fromKey(k).getDay()];
+const isFz = k=>!!RUTINA[dayKey(k)];
+const stepGoal = k=>isFz(k)?8000:10000;
 
 /* ---------- Estado ---------- */
 const pad = n=>String(n).padStart(2,"0");
@@ -158,8 +165,8 @@ let tab = "comidas";
 const days = {};        // key -> state
 let settings = {stepGoal:10000};
 let db=null, uid=null, loaded=false;const pending=new Set();
-const blank = ()=>({done:{},prot:{m2:"pollo",m3:"pollo"},grasa:{m2:"palta",m3:"palta"},steps:0,abs:{},fz:{},fzDay:"A",tdone:{}});
-const day = k=>days[k]||(days[k]=blank());
+const blank = k=>({done:{},prot:{m2:"pollo",m3:"pollo"},grasa:{m2:"palta",m3:"palta"},steps:0,abs:{},fz:{},fzDay:k&&RUTINA[dayKey(k)]?dayKey(k):"off",tdone:{}});
+const day = k=>{const d=days[k]||(days[k]=blank(k));if(d.fzDay!=="off"&&!RUTINA[d.fzDay]){d.fzDay=RUTINA[dayKey(k)]?dayKey(k):"off";d.fz={}}return d};
 const LS="mi-dia-v1";
 try{const s=JSON.parse(localStorage.getItem(LS)||"{}");Object.assign(days,s.days||{});if(s.settings)settings=s.settings}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({days,settings}))}catch(e){}};
@@ -197,7 +204,7 @@ function header(){
  $("kcal").innerHTML=Math.round(t.k)+"<span> / "+GOAL.k+" kcal · faltan "+Math.max(0,GOAL.k-Math.round(t.k))+"</span>";
  $("macros").innerHTML=[["p","Proteína"],["c","Carbos"],["g","Grasas"]].map(([x,l])=>
   `<div class="m"><b>${Math.round(t[x])}<small> / ${goal[x]} g</small></b><small>${l} · faltan ${Math.max(0,goal[x]-Math.round(t[x]))}</small><i><u style="width:${Math.min(100,t[x]/goal[x]*100)}%"></u></i></div>`).join("")+
-  (()=>{const st=day(cur),pct=Math.min(100,(st.steps||0)/settings.stepGoal*100);return `<div class="m"><b>${(st.steps||0).toLocaleString("es-AR")}</b><small>Pasos</small><i><u style="width:${pct}%"></u></i></div>`})();
+  (()=>{const st=day(cur),pct=Math.min(100,(st.steps||0)/stepGoal(cur)*100);return `<div class="m"><b>${(st.steps||0).toLocaleString("es-AR")}</b><small>Pasos</small><i><u style="width:${pct}%"></u></i></div>`})();
  // semana
  const base=fromKey(cur);const dow=(base.getDay()+6)%7;const mon=new Date(base);mon.setDate(base.getDate()-dow);
  let h="";for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=key(x);const st=days[k];
@@ -221,21 +228,22 @@ function comidas(){
  }).join("")+`<p class="hint">Tocá o deslizá a la derecha para tachar. Tocá de nuevo para destachar.</p>`;
 }
 function entreno(){
- const st=day(cur),g=settings.stepGoal,pct=Math.min(100,(st.steps||0)/g*100);
- const fz=FUERZA[st.fzDay]||FUERZA.A;
+ const st=day(cur),g=stepGoal(cur),pct=Math.min(100,(st.steps||0)/g*100),fzDay=isFz(cur);
+ const R=RUTINA[st.fzDay],fz=R?R.ex:[];
  const fd=fz.filter((_,i)=>st.fz[st.fzDay+i]).length, ad=ABS.filter((_,i)=>st.abs[i]).length;
+ const lbl={dom:"Dom",lun:"Lun",mar:"Mar",jue:"Jue",vie:"Vie"};
  $("entreno").innerHTML=`
  <section class="card"><div class="ch"><h2>Pasos</h2><span class="cnt${st.steps>=g?" done":""}">${st.steps>=g?"Meta cumplida ✓":"Faltan "+Math.max(0,g-(st.steps||0)).toLocaleString("es-AR")}</span></div>
   <div class="pad"><div class="steps"><input id="stepsIn" type="number" inputmode="numeric" min="0" aria-label="Pasos de hoy" value="${st.steps||""}" placeholder="0">
   <button class="chip add" data-add="1000">+1.000</button><button class="chip add" data-add="2500">+2.500</button></div>
   <div class="bar"><u style="width:${pct}%"></u></div>
-  <div class="goal">Meta diaria <input id="goalIn" type="number" inputmode="numeric" min="1000" step="500" value="${g}" aria-label="Meta de pasos"> pasos</div></div></section>
- <section class="card"><div class="ch"><h2>Fuerza</h2><span class="cnt${fd===fz.length?" done":""}">${fd===fz.length?"Terminado ✓":fd+" de "+fz.length}</span></div>
-  <div class="opts">${Object.keys(FUERZA).map(k=>`<button class="chip" data-fzday="${k}" aria-pressed="${st.fzDay===k}">${k==="Casa"?"En casa 20 min":"Día "+k}</button>`).join("")}<button class="chip" data-fzday="off" aria-pressed="${st.fzDay==="off"}">Descanso</button></div>
-  ${st.fzDay==="off"?`<div class="pad" style="color:var(--mut)">Hoy toca descansar. Igual sumá pasos.</div>`:`<ul class="items">${fz.map((e,i)=>itemRow("fz."+st.fzDay+i,e,st.fzDay==="Casa"?"":"3 × 8-12",st.fz[st.fzDay+i])).join("")}</ul>`}</section>
- <section class="card"><div class="ch"><h2>Abs</h2><span class="cnt${ad===ABS.length?" done":""}">${ad===ABS.length?"Terminado ✓":ad+" de "+ABS.length}</span></div>
-  <ul class="items">${ABS.map((e,i)=>itemRow("abs."+i,e,"",st.abs[i])).join("")}</ul></section>
- <p class="hint">La rutina de abs es una sugerencia, decime y la cambio por la tuya.</p>`;
+  <div class="goal">${fzDay?"Día de fuerza: meta 6.000 a 8.000 pasos":"Día sin fuerza: meta 10.000 pasos"}</div></div></section>
+ <section class="card"><div class="ch"><h2>${R?"Fuerza · "+R.n:"Fuerza"}</h2>${R?`<span class="cnt${fd===fz.length?" done":""}">${fd===fz.length?"Terminado ✓":fd+" de "+fz.length}</span>`:""}</div>
+  <div class="opts"><span class="t">Rutina</span>${Object.keys(RUTINA).map(k=>`<button class="chip" data-fzday="${k}" aria-pressed="${st.fzDay===k}">${lbl[k]} · ${RUTINA[k].n}</button>`).join("")}<button class="chip" data-fzday="off" aria-pressed="${st.fzDay==="off"}">Sin fuerza</button></div>
+  ${R?`<p class="pad" style="margin:0;color:var(--mut);font-size:14px">Antes: entrada en calor (movilidad, core y series de aproximación).</p><ul class="items">${fz.map((e,i)=>itemRow("fz."+st.fzDay+i,e[0],e[1],st.fz[st.fzDay+i])).join("")}</ul>`:`<div class="pad" style="color:var(--mut)">Hoy no hay fuerza: tocan abs y cardio.</div>`}</section>
+ <section class="card"><div class="ch"><h2>Abs${fzDay?" (opcional)":""}</h2><span class="cnt${ad===ABS.length?" done":""}">${ad===ABS.length?"Terminado ✓":ad+" de "+ABS.length}</span></div>
+  <ul class="items">${ABS.map((e,i)=>itemRow("abs."+i,e[0],e[1],st.abs[i])).join("")}</ul>
+  <p class="pad" style="margin:0;color:var(--mut);font-size:14px">Después del cardio. Descanso de 30 s a 1 min entre series.</p></section>`;
 }
 function render(){header();comidas();entreno();
  $("comidas").hidden=tab!=="comidas";$("entreno").hidden=tab!=="entreno";
@@ -278,7 +286,6 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{const r=e.target.closest?.(".row");if(r&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggle(r.parentNode.dataset.id)}});
 document.addEventListener("change",e=>{
  if(e.target.id==="stepsIn"){day(cur).steps=Math.max(0,parseInt(e.target.value)||0);persist(cur);render()}
- if(e.target.id==="goalIn"){settings.stepGoal=Math.max(1000,parseInt(e.target.value)||10000);persistSettings();render()}
 });
 // deslizar
 let sw=null;
